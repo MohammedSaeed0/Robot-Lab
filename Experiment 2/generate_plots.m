@@ -1,0 +1,75 @@
+% Path to save pictures
+savePath = "C:\Mohammed_new_laptop\TUM\Semester Courses\Semester 2\Robot Modelling and Identification Lab\Robot-Lab\Experiment 2\Plots";
+
+% Extract outputs for task 1
+S = load("Outputs_plots\out_t1.mat");
+out_t1 = S.out_t1;
+time_t1 = out_t1.time_t1;
+dTheta_t1 = out_t1.dTheta_t1;
+
+% Extract outputs for task 2 (no disturbance)
+S = load("Outputs_plots\out_t2_noDist.mat");
+out_t2_noDist = S.out_t2_noDist;
+time_t2_noDist = out_t2_noDist.time_t2;
+Theta_t2_noDist = out_t2_noDist.Theta_t2;
+Theta_ref_t2_noDist = ones(size(time_t2_noDist)) * out_t2_noDist.Theta_ref_t2;
+
+% Extract outputs for task 2 (with disturbance)
+S = load("Outputs_plots\out_t2_dist.mat");
+out_t2_dist = S.out_t2_dist;
+time_t2_dist = out_t2_dist.time_t2;
+Theta_t2_dist = out_t2_dist.Theta_t2;
+Theta_ref_t2_dist = ones(size(time_t2_dist)) * out_t2_dist.Theta_ref_t2;
+
+
+%% ================================
+%% T1: Motor velocity response (Va = 1V, d = 0)
+%% ================================
+figure;
+plot(time_t1, dTheta_t1, 'LineWidth', 1.5);
+grid on;
+xlabel('Time [s]');
+ylabel('Angular Velocity \omega(t) [rad/s]');
+title('Task 1: Motor Angular Velocity Response to 1V Input (No Disturbance)');
+legend('\omega(t)');
+xlim([0 100]);   % Requirement: 100 seconds
+
+% % Optional: mark steady-state reference (~2 rad/s)
+% hold on;
+% yline(2, '--', 'Steady-state \approx 2 rad/s');
+
+exportgraphics(gcf, fullfile(savePath, "T1_MotorVelocity.png"), "Resolution", 600);
+
+
+%% ================================
+%% T2 (a): Position tracking (NO disturbance)
+%% ================================
+figure;
+plot(time_t2_noDist, Theta_t2_noDist, 'LineWidth', 1.5); hold on;
+plot(time_t2_noDist, Theta_ref_t2_noDist, 'LineWidth', 2);
+
+grid on;
+xlabel('Time [s]');
+ylabel('Position \theta(t) [rad]');
+title('Task 2a: Position Tracking without Disturbance (G_v = 1)');
+legend('\theta(t)', '\theta_{ref}(t) = 1 rad', 'Location', 'best');
+xlim([0 100]);
+
+exportgraphics(gcf, fullfile(savePath, "T2_Position_NoDist.png"), "Resolution", 600);
+
+
+%% ================================
+%% T2 (b): Position tracking (WITH disturbance d = 1 Nm)
+%% ================================
+figure;
+plot(time_t2_dist, Theta_t2_dist, 'LineWidth', 1.5); hold on;
+plot(time_t2_dist, Theta_ref_t2_dist, 'LineWidth', 2);
+
+grid on;
+xlabel('Time [s]');
+ylabel('Position \theta(t) [rad]');
+title('Task 2b: Position Tracking with Disturbance (d = 1 N.m, G_v = 1)');
+legend('\theta(t)', '\theta_{ref}(t) = 1 rad', 'Location', 'best');
+xlim([0 100]);
+
+exportgraphics(gcf, fullfile(savePath, "T2_Position_WithDist.png"), "Resolution", 600);

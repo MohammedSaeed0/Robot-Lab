@@ -51,7 +51,7 @@ plot(time_t2_noDist, Theta_ref_t2_noDist, 'LineWidth', 2);
 grid on;
 xlabel('Time [s]');
 ylabel('Position \theta(t) [rad]');
-title('Task 2a: Position Tracking without Disturbance (G_v = 1)');
+title('Task 2.1: Position Tracking without Disturbance (G_v = 1)');
 legend('\theta(t)', '\theta_{ref}(t) = 1 rad', 'Location', 'best');
 xlim([0 100]);
 
@@ -68,7 +68,7 @@ plot(time_t2_dist, Theta_ref_t2_dist, 'LineWidth', 2);
 grid on;
 xlabel('Time [s]');
 ylabel('Position \theta(t) [rad]');
-title('Task 2b: Position Tracking with Disturbance (d = 1 N.m, G_v = 1)');
+title('Task 2.2: Position Tracking with Disturbance (d = 1 N.m, G_v = 1)');
 legend('\theta(t)', '\theta_{ref}(t) = 1 rad', 'Location', 'best');
 xlim([0 100]);
 

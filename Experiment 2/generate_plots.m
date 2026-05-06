@@ -21,6 +21,20 @@ time_t2_dist = out_t2_dist.time_t2;
 Theta_t2_dist = out_t2_dist.Theta_t2;
 Theta_ref_t2_dist = ones(size(time_t2_dist)) * out_t2_dist.Theta_ref_t2;
 
+% Extract outputs for task 3 (no disturbance)
+S = load("Outputs_plots\out_t3_noDist.mat");
+out_t3_noDist = S.out;
+time_t3_noDist = out_t3_noDist.time_t3;
+Theta_t3_noDist = out_t3_noDist.Theta_t3;
+Theta_ref_t3_noDist = ones(size(time_t3_noDist)) * out_t3_noDist.Theta_ref_t3;
+
+% Extract outputs for task 2 (with disturbance)
+S = load("Outputs_plots\out_t3_dist.mat");
+out_t3_dist = S.out;
+time_t3_dist = out_t3_dist.time_t3;
+Theta_t3_dist = out_t3_dist.Theta_t3;
+Theta_ref_t3_dist = ones(size(time_t3_dist)) * out_t3_dist.Theta_ref_t3;
+
 
 %% ================================
 %% T1: Motor velocity response (Va = 1V, d = 0)
@@ -73,3 +87,34 @@ legend('\theta(t)', '\theta_{ref}(t) = 1 rad', 'Location', 'best');
 xlim([0 100]);
 
 exportgraphics(gcf, fullfile(savePath, "T2_Position_WithDist.png"), "Resolution", 600);
+
+%% ================================
+%% T3 (a): Position tracking with PI controller (NO disturbance)
+%% ================================
+figure;
+plot(time_t3_noDist, Theta_t3_noDist, 'LineWidth', 1.5); hold on;
+plot(time_t3_noDist, Theta_ref_t3_noDist, 'LineWidth', 2);
+
+grid on;
+xlabel('Time [s]');
+ylabel('Position \theta(t) [rad]');
+title('Task 3.3: Position Tracking with PI Controller without Disturbance');
+legend('\theta(t)', '\theta_{ref}(t) = 1 rad', 'Location', 'best');
+
+exportgraphics(gcf, fullfile(savePath, "T3_Position_NoDist.png"), "Resolution", 600);
+
+
+%% ================================
+%% T3 (b): Position tracking with PI controller (WITH disturbance d = 1 Nm)
+%% ================================
+figure;
+plot(time_t3_dist, Theta_t3_dist, 'LineWidth', 1.5); hold on;
+plot(time_t3_dist, Theta_ref_t3_dist, 'LineWidth', 2);
+
+grid on;
+xlabel('Time [s]');
+ylabel('Position \theta(t) [rad]');
+title('Task 3.3: Position Tracking with PI Controller with Disturbance (d = 1 N.m)');
+legend('\theta(t)', '\theta_{ref}(t) = 1 rad', 'Location', 'best');
+
+exportgraphics(gcf, fullfile(savePath, "T3_Position_WithDist.png"), "Resolution", 600);

@@ -56,9 +56,8 @@ assert(isa(constPar.regIndizes,'double') && isreal(constPar.regIndizes) && all(s
         % * nop = number of points
         
         %% << T2-E >> Construction of the information matrix
-        
-        indices      = []; % <<YOUR CODE HERE>>
-        F(indices,:) = []; % <<YOUR CODE HERE>>   
+        indices = (1:noj) + (i-1)*noj; % <<YOUR CODE HERE>>
+        F(indices,:) = [C_tmp , C_frct]; % <<YOUR CODE HERE>>   
     end
 
     if any(isnan(F))

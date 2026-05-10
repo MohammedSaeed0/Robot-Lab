@@ -44,8 +44,8 @@ function [q,qD,qDD] = RMIC_calc_fourier_traj_poly(param, noj, nop, tend, omega, 
         for mf = 1:constPar.n_cos
           % Eq. (32)
           delta_    = delta_ + a_im(j,mf)*cos((mf*pi/tf)*t(i));
-          D_delta_  = []; % <<YOUR CODE HERE>>
-          DD_delta_ = []; % <<YOUR CODE HERE>>
+          D_delta_  = [D_delta_ + a_im(j,mf) * -1 * (mf*pi/tf) * sin((mf*pi/tf)*t(i))]; % <<YOUR CODE HERE>>
+          DD_delta_ = [DD_delta_ + a_im(j,mf) * -1 * (mf*pi/tf)^2 * cos((mf*pi/tf)*t(i))]; % <<YOUR CODE HERE>>
         end
         delta(i,j)    = delta_;
         D_delta(i,j)  = D_delta_;
@@ -65,9 +65,9 @@ function [q,qD,qDD] = RMIC_calc_fourier_traj_poly(param, noj, nop, tend, omega, 
 
       % Definition of the boundary conditions
       % from eqs. (31) and (34)
-      index1   = []; % <<YOUR CODE HERE>>
-      index2   = []; % <<YOUR CODE HERE>>
-      index3   = []; % <<YOUR CODE HERE>>
+      index1   = [nop]; % <<YOUR CODE HERE>>
+      index2   = [nop]; % <<YOUR CODE HERE>>
+      index3   = [nop]; % <<YOUR CODE HERE>>
       phi_edge = [q_bound(j)-delta(1,j) q_bound(j)-delta(index1,j) -D_delta(1,j) -D_delta(index2,j) -DD_delta(1,j) -DD_delta(index3,j)]';
 
       % Matrix for the computation of the polynomial coefficients for the boundary conditions
@@ -92,9 +92,9 @@ function [q,qD,qDD] = RMIC_calc_fourier_traj_poly(param, noj, nop, tend, omega, 
 
     %% << T2-C >> Correction of the Fourier series via the polynomial
     % from eq. (31)
-    q   = []; % <<YOUR CODE HERE>>
-    qD  = []; % <<YOUR CODE HERE>>
-    qDD = []; % <<YOUR CODE HERE>>
+    q   = [delta + y]; % <<YOUR CODE HERE>> % δ(t) + λ(t)
+    qD  = [D_delta + dy]; % <<YOUR CODE HERE>> % δ̇(t) + λ̇(t)
+    qDD = [DD_delta + ddy]; % <<YOUR CODE HERE>> % δ̈(t) + λ̈(t)
     
     if (isempty(q)) || (isempty(qD)) || (isempty(qDD))
         error('Fourier trajectory function has an empty output!')

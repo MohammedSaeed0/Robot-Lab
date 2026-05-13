@@ -38,7 +38,20 @@ constPar.test_trajectory = 0;
 % <<YOUR CODE HERE>>
 simOut      = sim(sl_Modellname, 'StopTime', '30'); 
 sl          = get_simulink_outputs(simOut, sl_Modellname);
+% << T3-A >> Data averaging to filter measurement noise
+window = 50;  % averaging window size, tune if needed
 
+% Code to perform data averaging to remove the noise
+t = sl.t;
+q_avg   = movmean(sl.q_sim,   window);  % col1 = joint1, col2 = joint2, both filtered ✓
+dq_avg  = movmean(sl.dq_sim,  window);  % same ✓
+ddq_avg = movmean(sl.ddq_sim, window);  % same ✓
+tau_avg = movmean(sl.tau_m,   window);  % same ✓
+
+% Define variables for Task 3c and Task 3d for next section
+points = size(q_avg,1);
+tau_m = sl.tau_m;
+q_sim = sl.q_sim;
 
 
 %% << T3-B >> Identification
@@ -47,6 +60,9 @@ sl          = get_simulink_outputs(simOut, sl_Modellname);
 
 clc
 % <<YOUR CODE HERE>>
+F_mat = RMIC_arm_inf_matrix(q_avg, dq_avg, ddq_avg, numel(t), constPar);
+b = reshape(tau_avg', [], 1); % interleave joint 1 and 2 torques to produce torque vector
+beta_b_star = pinv(F_mat) * b
 
 %% << T3-C >> Torque reproduction based on found minimal-parameters
 % IMPORTANT: DO NOT change the code in this section!!!

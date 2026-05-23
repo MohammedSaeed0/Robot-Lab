@@ -25,3 +25,8 @@ T_s=0.001;
 %%
 tau_up = 200;
 tau_down = -200;
+
+%% My controllers
+Kp_t1 = diag(100,80);
+Kd_t1 = diag(25,20);
+Ki_t1 = diag(15,12);

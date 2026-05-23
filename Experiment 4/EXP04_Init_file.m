@@ -27,6 +27,16 @@ tau_up = 200;
 tau_down = -200;
 
 %% My controllers
+% Task 1 
 Kp_t1 = diag([100,80]);
 Kd_t1 = diag([25,20]);
 Ki_t1 = diag([15,12]);
+
+% Task 2 
+Kp_t2 = diag([100,100]);
+Kd_t2 = diag([20,20]);
+
+% Task 3
+Kp_t3 = diag([100,100]);
+Kd_t3 = diag([20,20]);
+Ki_t3 = diag([50,50]);

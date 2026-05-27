@@ -113,12 +113,12 @@ fprintf('T1 tracking plot saved.\n');
 %  ================================================================
 fprintf('\n=== TASK 2: CTC + PD ===\n');
 
-wn = 10; xi = 1;
+wn = 13; xi = 1;
 Kp_T2 = diag([wn^2, wn^2]);
 Kd_T2 = diag([2*xi*wn, 2*xi*wn]);
 dist_time = 5; dist_mag = 10;
 
-T_sim2 = 15;
+T_sim2 = 10;
 x0_t2 = [q0; 0; 0];
 
 [t2, x2] = ode45(@(t,x) dyn_ctc_pd(t, x, robot, Kp_T2, Kd_T2, dist_time, dist_mag), ...
@@ -137,7 +137,7 @@ figure('Name', 'T2 - CTC+PD Tracking');
 subplot(2,1,1);
 plot(t2, x2(:,1), 'b', 'LineWidth', 1.5); hold on;
 plot(t2, q1d_t2, 'r--', 'LineWidth', 1.5);
-xline(dist_time, 'k--', 'Disturbance', 'LineWidth', 1);
+xline(dist_time, 'k--', 'Disturbance', 'LineWidth', 1, 'FontSize', 8);
 xlabel('Time [s]'); ylabel('q_1 [rad]');
 title('Task 2: CTC + PD -- Joint 1 Tracking');
 legend('Actual q_1', 'Desired q_1', 'Disturbance'); grid on;
@@ -145,32 +145,32 @@ legend('Actual q_1', 'Desired q_1', 'Disturbance'); grid on;
 subplot(2,1,2);
 plot(t2, x2(:,2), 'b', 'LineWidth', 1.5); hold on;
 plot(t2, q2d_t2, 'r--', 'LineWidth', 1.5);
-xline(dist_time, 'k--', 'Disturbance', 'LineWidth', 1);
+xline(dist_time, 'k--', 'Disturbance', 'LineWidth', 1, 'FontSize', 8);
 xlabel('Time [s]'); ylabel('q_2 [rad]');
 title('Task 2: CTC + PD -- Joint 2 Tracking');
 legend('Actual q_2', 'Desired q_2', 'Disturbance'); grid on;
 
-saveas(gcf, 'T2_tracking.png');
+saveas(gcf, 'Plots/T2_tracking.png');
 
 % T2 Error plot
 figure('Name', 'T2 - CTC+PD Error');
 subplot(2,1,1);
 plot(t2, q1d_t2 - x2(:,1), 'b', 'LineWidth', 1.5); hold on;
-xline(dist_time, 'k--', 'Disturbance', 'LineWidth', 1);
+xline(dist_time, 'k--', 'Disturbance', 'LineWidth', 1, 'FontSize', 8, 'LabelVerticalAlignment','bottom');
 yline(0, 'Color', [0.5 0.5 0.5], 'LineStyle', ':');
 xlabel('Time [s]'); ylabel('Error e_1 [rad]');
 title('Task 2: CTC + PD -- Joint 1 Tracking Error');
-legend('Disturbance'); grid on;
+legend('Error', 'Disturbance'); grid on;
 
 subplot(2,1,2);
 plot(t2, q2d_t2 - x2(:,2), 'b', 'LineWidth', 1.5); hold on;
-xline(dist_time, 'k--', 'Disturbance', 'LineWidth', 1);
+xline(dist_time, 'k--', 'Disturbance', 'LineWidth', 1, 'FontSize', 8);
 yline(0, 'Color', [0.5 0.5 0.5], 'LineStyle', ':');
 xlabel('Time [s]'); ylabel('Error e_2 [rad]');
 title('Task 2: CTC + PD -- Joint 2 Tracking Error');
-legend('Disturbance'); grid on;
+legend('Error', 'Disturbance'); grid on;
 
-saveas(gcf, 'T2_error.png');
+saveas(gcf, 'Plots/T2_error.png');
 fprintf('T2 plots saved.\n');
 
 %% ================================================================
@@ -178,11 +178,14 @@ fprintf('T2 plots saved.\n');
 %  ================================================================
 fprintf('\n=== TASK 3: CTC + PID ===\n');
 
-Kp_T3 = Kp_T2;
-Kd_T3 = Kd_T2;
-Ki_T3 = diag([50, 50]);  % ki=50 << kp*kd=2000 -> stable
+wn_t3   = 8;   % natural frequency
+zeta_t3 = 1;    % damping ratio (1 = critically damped)
 
-T_sim3 = 20;
+Kp_T3 = diag([wn_t3^2,          wn_t3^2]);          % = diag([169, 169])
+Kd_T3 = diag([2*zeta_t3*wn_t3,  2*zeta_t3*wn_t3]);  % = diag([26,  26])
+Ki_T3 = diag([20, 20]);  % ki << kp*kd = 4394 ✅
+
+T_sim3 = 15;
 x0_t3 = [q0; 0; 0; 0; 0];
 
 [t3, x3] = ode45(@(t,x) dyn_ctc_pid(t, x, robot, Kp_T3, Kd_T3, Ki_T3, dist_time, dist_mag), ...
@@ -214,13 +217,13 @@ xlabel('Time [s]'); ylabel('q_2 [rad]');
 title('Task 3: CTC + PID -- Joint 2 Tracking');
 legend('Actual q_2', 'Desired q_2', 'Disturbance'); grid on;
 
-saveas(gcf, 'T3_tracking.png');
+saveas(gcf, 'Plots/T3_tracking.png');
 
 % T3 Error plot
 figure('Name', 'T3 - CTC+PID Error');
 subplot(2,1,1);
 plot(t3, q1d_t3 - x3(:,1), 'b', 'LineWidth', 1.5); hold on;
-xline(dist_time, 'k--', 'Disturbance', 'LineWidth', 1);
+xline(dist_time, 'k--', 'Disturbance', 'LineWidth', 1, 'LabelVerticalAlignment','bottom');
 yline(0, 'Color', [0.5 0.5 0.5], 'LineStyle', ':');
 xlabel('Time [s]'); ylabel('Error e_1 [rad]');
 title('Task 3: CTC + PID -- Joint 1 Tracking Error');
@@ -234,7 +237,7 @@ xlabel('Time [s]'); ylabel('Error e_2 [rad]');
 title('Task 3: CTC + PID -- Joint 2 Tracking Error');
 legend('Disturbance'); grid on;
 
-saveas(gcf, 'T3_error.png');
+saveas(gcf, 'Plots/T3_error.png');
 fprintf('T3 plots saved.\n');
 
 fprintf('\n=== ALL DONE! 6 plots saved as PNG files. ===\n');

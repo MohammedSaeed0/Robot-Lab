@@ -33,11 +33,17 @@ Kp_t1 = diag([100,80]);
 Kd_t1 = diag([25,20]);
 Ki_t1 = diag([15,12]);
 
-% Task 2 
-Kp_t2 = diag([100,100]);
-Kd_t2 = diag([20,20]);
+% Task 2 - PD gains via second order system design
+wn_t2   = 13;   % natural frequency
+zeta_t2 = 1;    % damping ratio (1 = critically damped)
 
-% Task 3
-Kp_t3 = diag([100,100]);
-Kd_t3 = diag([20,20]);
-Ki_t3 = diag([50,50]);
+Kp_t2 = diag([wn_t2^2,        wn_t2^2]);        
+Kd_t2 = diag([2*zeta_t2*wn_t2, 2*zeta_t2*wn_t2]); 
+
+% Task 3 
+wn_t3   = 8;   % natural frequency
+zeta_t3 = 1;    % damping ratio (1 = critically damped)
+
+Kp_t3 = diag([wn_t3^2,          wn_t3^2]);          % = diag([169, 169])
+Kd_t3 = diag([2*zeta_t3*wn_t3,  2*zeta_t3*wn_t3]);  % = diag([26,  26])
+Ki_t3 = diag([20,20]);  % ki << kp*kd = 4394 ✅

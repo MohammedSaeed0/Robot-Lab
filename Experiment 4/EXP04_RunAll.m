@@ -40,7 +40,7 @@ Kd_T1 = diag([25, 20]);
 Ki_T1 = diag([15, 12]);
 
 q_d_reg = [0; -3/4*pi];  % Desired setpoint
-T_sim1 = 15;
+T_sim1 = 35;
 
 % ODE options
 opts = odeset('MaxStep', 0.01, 'RelTol', 1e-6, 'AbsTol', 1e-8);
@@ -67,7 +67,7 @@ xlabel('Time [s]'); ylabel('q_2 [rad]');
 title('Task 1 Regulation -- Joint 2');
 legend('Actual q_2', 'Desired q_2'); grid on;
 
-saveas(gcf, 'T1_regulation.png');
+saveas(gcf, 'Plots/T1_regulation.png');
 fprintf('T1 regulation plot saved.\n');
 
 %% ================================================================
@@ -75,7 +75,7 @@ fprintf('T1 regulation plot saved.\n');
 %  ================================================================
 fprintf('\n=== TASK 1b: PID Tracking ===\n');
 
-T_sim1t = 10;
+T_sim1t = 5;
 x0_track = [q0; 0; 0; 0; 0];
 
 [t1t, x1t] = ode45(@(t,x) dyn_pid_track(t, x, robot, Kp_T1, Kd_T1, Ki_T1), ...
@@ -105,7 +105,7 @@ xlabel('Time [s]'); ylabel('q_2 [rad]');
 title('Task 1 Tracking -- Joint 2');
 legend('Actual q_2', 'Desired q_2'); grid on;
 
-saveas(gcf, 'T1_tracking.png');
+saveas(gcf, 'Plots/T1_tracking.png');
 fprintf('T1 tracking plot saved.\n');
 
 %% ================================================================

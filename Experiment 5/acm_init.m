@@ -27,3 +27,5 @@ alpha_t1 = 1;
 k_t1 = 10;
 K_t1 = k_t1*eye(2);
 
+% Notes on probing: effect decreases if higher alpha, for ex: alpha = 10
+

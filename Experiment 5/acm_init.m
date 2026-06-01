@@ -54,3 +54,23 @@ Yfc_t2_0 = zeros(2,5);
 % K_t2 = K_t1;
 % beta_t2 = 5;
 % tau_f_t2_0 = [0;0];
+
+%% Task 3 gains
+% Gamma_t3_0 = Gamma_t1;
+% alpha_t3 = alpha_t1;
+% K_t3 = K_t1;
+% beta_t3 = 0.2;
+% tau_f_t3_0 = [0;0];
+% Yfa_t3_0 = zeros(2,5);
+% Yfc_t3_0 = zeros(2,5);
+
+gamma_t3 =5;
+Gamma_t3 = gamma_t3 * eye(5);
+Gamma_t3_0 = Gamma_t3;
+alpha_t3 = 0.5 * eye(2);
+k_t3 = 10;
+K_t3 = k_t3*eye(2);
+beta_t3 = 0.3;
+tau_f_t3_0 = [0;0];
+Yfa_t3_0 = zeros(2,5);
+Yfc_t3_0 = zeros(2,5);

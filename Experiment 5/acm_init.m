@@ -74,3 +74,5 @@ beta_t3 = 0.3;
 tau_f_t3_0 = [0;0];
 Yfa_t3_0 = zeros(2,5);
 Yfc_t3_0 = zeros(2,5);
+
+%% NOTE: TASK 4 GAINS ARE SIMPLY THE SAME AS TASK 1 AND TASK 2 GAINS BUT ADD A PROBING SIGNAL

@@ -25,17 +25,28 @@ fprintf('Robot parameters loaded.\n\n');
 
 %% Control Gains
 % T1 and T2 baseline
-alpha  = 10;       % Filtered tracking error bandwidth
-k_gain = 50;       % Proportional gain on r
+% alpha  = 10;       % Filtered tracking error bandwidth
+% k_gain = 50;       % Proportional gain on r
+% gamma  = 1.0;      % Adaptation gain: Gamma = gamma*I
+% beta   = 5.0;      % Torque filter parameter (T2)
+% T_sim  = 20;       % Simulation time [s]
+
+alpha  = 1;       % Filtered tracking error bandwidth
+k_gain = 10;       % Proportional gain on r
 gamma  = 1.0;      % Adaptation gain: Gamma = gamma*I
-beta   = 5.0;      % Torque filter parameter (T2)
+beta   = 0.2;      % Torque filter parameter (T2)
 T_sim  = 20;       % Simulation time [s]
 
 % T3 tuned gains
-alpha3  = 15;
-k_gain3 = 100;
+% alpha3  = 15;
+% k_gain3 = 100;
+% gamma3  = 5.0;
+% beta3   = 10.0;
+
+alpha3  = 0.5;
+k_gain3 = 10;
 gamma3  = 5.0;
-beta3   = 10.0;
+beta3   = 0.3;
 
 fprintf('Gains (T1/T2): alpha=%.0f, k=%.0f, Gamma=%.1f*I, beta=%.1f\n',...
     alpha, k_gain, gamma, beta);

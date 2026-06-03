@@ -6,8 +6,9 @@
 % uncertainty between actual and estimated model so push the actual model
 % to our assumed nominal model. Then use a feedback controller designed
 % around nominal model to push poles where you want them. (ubl and uad)
-% Assign values to variables
+close all; clear; clc;
 
+% Assign values to variables
 p1  = 3.473;
 p2  = 0.196;
 p3  = 0.242;

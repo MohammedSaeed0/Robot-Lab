@@ -26,7 +26,7 @@ fprintf('Robot parameters loaded.\n\n');
 %% Control Gains
 % T1 and T2 baseline
 % alpha  = 10;       % Filtered tracking error bandwidth
-% k_gain = 50;       % Proportional gain on r
+% k_gain = 20;       % Proportional gain on r
 % gamma  = 1.0;      % Adaptation gain: Gamma = gamma*I
 % beta   = 5.0;      % Torque filter parameter (T2)
 % T_sim  = 20;       % Simulation time [s]
@@ -70,30 +70,72 @@ fprintf('  Final tracking error: e1=%.5f, e2=%.5f\n', e1(end,1), e1(end,2));
 fprintf('  Final theta_hat: [%.3f %.3f %.3f %.3f %.3f]\n', x1(end,5:9));
 fprintf('  True theta:      [%.3f %.3f %.3f %.3f %.3f]\n\n', theta_true);
 
-% Plot T1
-figure('Name','T1 - Tracking Errors');
-subplot(2,1,1); plot(t1, e1(:,1), 'b', 'LineWidth', 0.7);
-ylabel('e_1 [rad]'); title('T1: Traditional Adaptive - Tracking Errors'); grid on;
-subplot(2,1,2); plot(t1, e1(:,2), 'r', 'LineWidth', 0.7);
-ylabel('e_2 [rad]'); xlabel('Time [s]'); grid on;
+% Create Plots folder if it doesn't exist
+plot_dir = "C:\Mohammed_new_laptop\TUM\Semester Courses\Semester 2\Robot Modelling and Identification Lab\Robot-Lab\Experiment 5\Plots";
+if ~exist(plot_dir, 'dir')
+    mkdir(plot_dir);
+end
 
-figure('Name','T1 - Parameters');
+% Plot T1 - Tracking Errors
+fig = figure('Name','T1 - Tracking Errors');
+subplot(2,1,1); plot(t1, e1(:,1), 'b', 'LineWidth', 0.7);
+ylabel('$e_1$ [rad]', 'Interpreter', 'latex');
+title('Task 1: Traditional Adaptive - Tracking Errors', 'Interpreter', 'latex');
+grid on;
+legend('Joint 1 Tracking Error', 'Location', 'best', 'Interpreter', 'latex');
+subplot(2,1,2); plot(t1, e1(:,2), 'r', 'LineWidth', 0.7);
+ylabel('$e_2$ [rad]', 'Interpreter', 'latex');
+xlabel('Time [s]', 'Interpreter', 'latex');
+grid on;
+legend('Joint 2 Tracking Error', 'Location', 'best', 'Interpreter', 'latex');
+orig_pos = get(fig, 'Units');
+set(fig, 'Units', 'normalized');
+orig_outer = get(fig, 'OuterPosition');
+set(fig, 'OuterPosition', [0 0 1 1]);
+exportgraphics(fig, fullfile(plot_dir, 'T1_tracking_errors.png'), 'Resolution', 600);
+set(fig, 'OuterPosition', orig_outer);
+set(fig, 'Units', orig_pos);
+
+% Plot T1 - Parameters
 param_names = {'p_1','p_2','p_3','f_{d1}','f_{d2}'};
+fig = figure('Name','T1 - Parameters');
 for j = 1:5
     subplot(5,1,j);
     plot(t1, x1(:,4+j), 'b', 'LineWidth', 0.7); hold on;
     yline(theta_true(j), 'r--', 'LineWidth', 1);
-    ylabel(param_names{j}); grid on;
-    if j==1, title('T1: Actual vs Estimated Parameters'); end
-    legend('Estimated','True','Location','east');
+    ylabel(['$' param_names{j} '$'], 'Interpreter', 'latex'); grid on;
+    if j==1, title('Task 1: Actual vs Estimated Parameters', 'Interpreter', 'latex'); end
+    legend(['Estimated $' param_names{j} '$'], ['True $' param_names{j} '$'], ...
+           'Location', 'east', 'Interpreter', 'latex');
 end
-xlabel('Time [s]');
+xlabel('Time [s]', 'Interpreter', 'latex');
+orig_pos = get(fig, 'Units');
+set(fig, 'Units', 'normalized');
+orig_outer = get(fig, 'OuterPosition');
+set(fig, 'OuterPosition', [0 0 1 1]);
+exportgraphics(fig, fullfile(plot_dir, 'T1_parameters.png'), 'Resolution', 600);
+set(fig, 'OuterPosition', orig_outer);
+set(fig, 'Units', orig_pos);
 
-figure('Name','T1 - Control Torque');
+% Plot T1 - Control Torque
+fig = figure('Name','T1 - Control Torque');
 subplot(2,1,1); plot(t1, tau1(:,1), 'b', 'LineWidth', 0.5);
-ylabel('\tau_1 [Nm]'); title('T1: Control Torque'); grid on;
+ylabel('$\tau_1$ [Nm]', 'Interpreter', 'latex');
+title('Task 1: Control Torque', 'Interpreter', 'latex');
+grid on;
+legend('Control Torque Joint 1', 'Location', 'best', 'Interpreter', 'latex');
 subplot(2,1,2); plot(t1, tau1(:,2), 'r', 'LineWidth', 0.5);
-ylabel('\tau_2 [Nm]'); xlabel('Time [s]'); grid on;
+ylabel('$\tau_2$ [Nm]', 'Interpreter', 'latex');
+xlabel('Time [s]', 'Interpreter', 'latex');
+grid on;
+legend('Control Torque Joint 2', 'Location', 'best', 'Interpreter', 'latex');
+orig_pos = get(fig, 'Units');
+set(fig, 'Units', 'normalized');
+orig_outer = get(fig, 'OuterPosition');
+set(fig, 'OuterPosition', [0 0 1 1]);
+exportgraphics(fig, fullfile(plot_dir, 'T1_control_torque.png'), 'Resolution', 600);
+set(fig, 'OuterPosition', orig_outer);
+set(fig, 'Units', orig_pos);
 
 %% ================================================================
 %  TASK 2: Composite Adaptive Controller

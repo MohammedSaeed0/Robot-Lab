@@ -235,58 +235,95 @@ set(0, 'DefaultAxesFontSize', orig_font_size);
 %  ================================================================
 fprintf('=== TASK 3: Tuned Composite Controller ===\n');
 
+% Save original font size and set larger for Task 3 plots
+orig_font_size = 12;
+set(0, 'DefaultAxesFontSize', 14);
+
 x0_t3 = zeros(56, 1);
 x0_t3(32:56) = reshape(gamma3*eye(5), 25, 1);
 
 [t3, x3] = rk4_fixed(@(t,x) dyn_T2(t, x, robot, alpha3, k_gain3, beta3, false), ...
                       T_sim, Ts, x0_t3);
 
-[e3, ~, ~] = postproc_T2(t3, x3, robot, alpha3, k_gain3, beta3, false);
+[e3, ~, tau3] = postproc_T2(t3, x3, robot, alpha3, k_gain3, beta3, false);
 
 fprintf('  Final tracking error: e1=%.5f, e2=%.5f\n', e3(end,1), e3(end,2));
 fprintf('  Final theta_hat: [%.3f %.3f %.3f %.3f %.3f]\n\n', x3(end,5:9));
 
-% T3 vs T2: Tracking error comparison
-figure('Name','T3 vs T2 - Tracking Errors');
-subplot(2,1,1);
-plot(t2, e2(:,1), 'b', 'LineWidth', 0.7); hold on;
-plot(t3, e3(:,1), 'r--', 'LineWidth', 0.7);
-ylabel('e_1 [rad]'); title('T3 vs T2: Tracking Error Comparison');
-legend('T2 baseline','T3 tuned'); grid on;
-subplot(2,1,2);
-plot(t2, e2(:,2), 'b', 'LineWidth', 0.7); hold on;
-plot(t3, e3(:,2), 'r--', 'LineWidth', 0.7);
-ylabel('e_2 [rad]'); xlabel('Time [s]');
-legend('T2 baseline','T3 tuned'); grid on;
-
-% T3 vs T2: All 5 parameter estimates comparison
 [~, ~, tau2_cmp] = postproc_T2(t2, x2, robot, alpha, k_gain, beta, false);
 [~, ~, tau3_cmp] = postproc_T2(t3, x3, robot, alpha3, k_gain3, beta3, false);
 
-figure('Name','T3 vs T2 - All Parameters');
+% T3 vs T2: Tracking error comparison
+fig = figure('Name','T3 vs T2 - Tracking Errors');
+subplot(2,1,1);
+plot(t2, e2(:,1), 'b', 'LineWidth', 0.7); hold on;
+plot(t3, e3(:,1), 'r--', 'LineWidth', 0.7);
+ylabel('$e_1$ [rad]', 'Interpreter', 'latex', 'FontSize', 14);
+title('Task 3 vs Task 2: Tracking Error Comparison', 'Interpreter', 'latex', 'FontSize', 16);
+legend('Task 2 Baseline', 'Task 3 Tuned', 'Location', 'best', 'Interpreter', 'latex', 'FontSize', 13);
+grid on;
+subplot(2,1,2);
+plot(t2, e2(:,2), 'b', 'LineWidth', 0.7); hold on;
+plot(t3, e3(:,2), 'r--', 'LineWidth', 0.7);
+ylabel('$e_2$ [rad]', 'Interpreter', 'latex', 'FontSize', 14);
+xlabel('Time [s]', 'Interpreter', 'latex', 'FontSize', 14);
+legend('Task 2 Baseline', 'Task 3 Tuned', 'Location', 'best', 'Interpreter', 'latex', 'FontSize', 13);
+grid on;
+orig_pos = get(fig, 'Units');
+set(fig, 'Units', 'normalized');
+orig_outer = get(fig, 'OuterPosition');
+set(fig, 'OuterPosition', [0 0 1 1]);
+exportgraphics(fig, fullfile(plot_dir, 'T3_vs_T2_tracking_errors.png'), 'Resolution', 600);
+set(fig, 'OuterPosition', orig_outer);
+set(fig, 'Units', orig_pos);
+
+% T3 vs T2: Parameter estimates comparison
+fig = figure('Name','T3 vs T2 - Parameters');
 for j = 1:5
     subplot(5,1,j);
     plot(t2, x2(:,4+j), 'b', 'LineWidth', 0.7); hold on;
     plot(t3, x3(:,4+j), 'r--', 'LineWidth', 0.7);
     yline(theta_true(j), 'k:', 'LineWidth', 1);
-    ylabel(param_names{j}); grid on;
-    if j==1, title('T3 vs T2: All Parameter Estimates Comparison'); end
-    legend('T2 baseline','T3 tuned','True','Location','east','FontSize',7);
+    ylabel(['$' param_names{j} '$'], 'Interpreter', 'latex', 'FontSize', 14); grid on;
+    if j==1, title('Task 3 vs Task 2: Parameter Estimates Comparison', 'Interpreter', 'latex', 'FontSize', 16); end
+    legend(['Task 2 $' param_names{j} '$'], ['Task 3 $' param_names{j} '$'], ['True $' param_names{j} '$'], ...
+           'Location', 'east', 'Interpreter', 'latex', 'FontSize', 13);
 end
-xlabel('Time [s]');
+xlabel('Time [s]', 'Interpreter', 'latex', 'FontSize', 14);
+orig_pos = get(fig, 'Units');
+set(fig, 'Units', 'normalized');
+orig_outer = get(fig, 'OuterPosition');
+set(fig, 'OuterPosition', [0 0 1 1]);
+exportgraphics(fig, fullfile(plot_dir, 'T3_vs_T2_parameters.png'), 'Resolution', 600);
+set(fig, 'OuterPosition', orig_outer);
+set(fig, 'Units', orig_pos);
 
 % T3 vs T2: Control input comparison
-figure('Name','T3 vs T2 - Control Inputs');
+fig = figure('Name','T3 vs T2 - Control Inputs');
 subplot(2,1,1);
 plot(t2, tau2_cmp(:,1), 'b', 'LineWidth', 0.5); hold on;
 plot(t3, tau3_cmp(:,1), 'r--', 'LineWidth', 0.5);
-ylabel('\tau_1 [Nm]'); title('T3 vs T2: Control Input Comparison');
-legend('T2 baseline','T3 tuned'); grid on;
+ylabel('$\tau_1$ [Nm]', 'Interpreter', 'latex', 'FontSize', 14);
+title('Task 3 vs Task 2: Control Input Comparison', 'Interpreter', 'latex', 'FontSize', 16);
+legend('Task 2 Baseline', 'Task 3 Tuned', 'Location', 'best', 'Interpreter', 'latex', 'FontSize', 13);
+grid on;
 subplot(2,1,2);
 plot(t2, tau2_cmp(:,2), 'b', 'LineWidth', 0.5); hold on;
 plot(t3, tau3_cmp(:,2), 'r--', 'LineWidth', 0.5);
-ylabel('\tau_2 [Nm]'); xlabel('Time [s]');
-legend('T2 baseline','T3 tuned'); grid on;
+ylabel('$\tau_2$ [Nm]', 'Interpreter', 'latex', 'FontSize', 14);
+xlabel('Time [s]', 'Interpreter', 'latex', 'FontSize', 14);
+legend('Task 2 Baseline', 'Task 3 Tuned', 'Location', 'best', 'Interpreter', 'latex', 'FontSize', 13);
+grid on;
+orig_pos = get(fig, 'Units');
+set(fig, 'Units', 'normalized');
+orig_outer = get(fig, 'OuterPosition');
+set(fig, 'OuterPosition', [0 0 1 1]);
+exportgraphics(fig, fullfile(plot_dir, 'T3_vs_T2_control_inputs.png'), 'Resolution', 600);
+set(fig, 'OuterPosition', orig_outer);
+set(fig, 'Units', orig_pos);
+
+% Restore original font size
+set(0, 'DefaultAxesFontSize', orig_font_size);
 
 %% ================================================================
 %  TASK 4: Probing Signals
@@ -306,63 +343,84 @@ x0_t4b(32:56) = reshape(gamma*eye(5), 25, 1);
                         T_sim, Ts, x0_t4b);
 fprintf('  T4b (comp+probe): theta_hat = [%.3f %.3f %.3f %.3f %.3f]\n\n', x4b(end,5:9));
 
-% Parameter comparison plots
-figure('Name','T4 - Probing Effect');
-for j = 1:5
-    subplot(5,2,2*j-1);
-    plot(t1, x1(:,4+j), 'b', 'LineWidth', 0.7); hold on;
-    plot(t4a, x4a(:,4+j), 'r--', 'LineWidth', 0.7);
-    yline(theta_true(j), 'k:', 'LineWidth', 1);
-    ylabel(param_names{j}); grid on;
-    if j==1, title('Traditional'); end
-    legend('No probe','Probe','Location','best','FontSize',7);
-
-    subplot(5,2,2*j);
-    plot(t2, x2(:,4+j), 'b', 'LineWidth', 0.7); hold on;
-    plot(t4b, x4b(:,4+j), 'r--', 'LineWidth', 0.7);
-    yline(theta_true(j), 'k:', 'LineWidth', 1);
-    grid on;
-    if j==1, title('Composite'); end
-    legend('No probe','Probe','Location','best','FontSize',7);
-end
-sgtitle('T4: Effect of Probing Signals on Parameter Convergence');
-
-fprintf('All simulations complete.\n');
-
 % T4c: Tuned Composite + probing
 x0_t4c = zeros(56,1);
 x0_t4c(32:56) = reshape(gamma3*eye(5),25,1);
+[t4c, x4c] = rk4_fixed(@(t,x) dyn_T2(t, x, robot, alpha3, k_gain3, beta3, true), ...
+                        T_sim, Ts, x0_t4c);
+fprintf('  T4c (tuned comp+probe): theta_hat = [%.3f %.3f %.3f %.3f %.3f]\n\n', x4c(end,5:9));
 
-[t4c,x4c] = rk4_fixed( ...
-    @(t,x) dyn_T2(t,x,robot,alpha3,k_gain3,beta3,true), ...
-    T_sim, Ts, x0_t4c);
+% Save original font size
+orig_font_size = 12;
+set(0, 'DefaultAxesFontSize', 14);
 
-fprintf('  T4c (tuned comp+probe): theta_hat = [%.3f %.3f %.3f %.3f %.3f]\n\n', ...
-        x4c(end,5:9));
-
-figure('Name','T4c - Effect of Probing on Tuned Composite');
-
+% --- Task 4.1: Traditional Controller - Effect of Probing ---
+fig = figure('Name','T4.1 - Traditional Adaptive Controller With Probing Signals');
 for j = 1:5
     subplot(5,1,j);
-
-    plot(t3,  x3(:,4+j),  'b',  'LineWidth',0.7); hold on;
-    plot(t4c, x4c(:,4+j), 'r--','LineWidth',0.7);
-
-    yline(theta_true(j),'k:','LineWidth',1);
-
-    ylabel(param_names{j});
-    grid on;
-
-    if j == 1
-        title('Task 3: Tuned Composite Controller - Effect of Probing Signals');
-    end
-
-    legend('No Probe','Probe','True',...
-           'Location','east','FontSize',7);
+    plot(t1,  x1(:,4+j),  'b',  'LineWidth', 0.7); hold on;
+    plot(t4a, x4a(:,4+j), 'r--','LineWidth', 0.7);
+    yline(theta_true(j), 'k:', 'LineWidth', 1);
+    ylabel(['$' param_names{j} '$'], 'Interpreter', 'latex', 'FontSize', 14); grid on;
+    if j==1, title('Task 4.1: Traditional Adaptive Controller - Effect of Probing Signals', 'Interpreter', 'latex', 'FontSize', 16); end
+    legend(['No Probing Signal $' param_names{j} '$'], ['Probing Signal $' param_names{j} '$'], ['True $' param_names{j} '$'], ...
+           'Location', 'best', 'Interpreter', 'latex', 'FontSize', 9);
 end
+xlabel('Time [s]', 'Interpreter', 'latex', 'FontSize', 14);
+orig_pos = get(fig, 'Units');
+set(fig, 'Units', 'normalized');
+orig_outer = get(fig, 'OuterPosition');
+set(fig, 'OuterPosition', [0 0 1 1]);
+exportgraphics(fig, fullfile(plot_dir, 'T4_1_traditional_probing.png'), 'Resolution', 600);
+set(fig, 'OuterPosition', orig_outer);
+set(fig, 'Units', orig_pos);
 
-xlabel('Time [s]');
+% --- Task 4.2: Composite Controller - Effect of Probing ---
+fig = figure('Name','T4.2 - Composite Adaptive Controller With Probing Signals');
+for j = 1:5
+    subplot(5,1,j);
+    plot(t2,  x2(:,4+j),  'b',  'LineWidth', 0.7); hold on;
+    plot(t4b, x4b(:,4+j), 'r--','LineWidth', 0.7);
+    yline(theta_true(j), 'k:', 'LineWidth', 1);
+    ylabel(['$' param_names{j} '$'], 'Interpreter', 'latex', 'FontSize', 14); grid on;
+    if j==1, title('Task 4.2: Composite Adaptive Controller - Effect of Probing Signals', 'Interpreter', 'latex', 'FontSize', 16); end
+    legend(['No Probing Signal $' param_names{j} '$'], ['Probing Signal $' param_names{j} '$'], ['True $' param_names{j} '$'], ...
+           'Location', 'best', 'Interpreter', 'latex', 'FontSize', 9);
+end
+xlabel('Time [s]', 'Interpreter', 'latex', 'FontSize', 14);
+orig_pos = get(fig, 'Units');
+set(fig, 'Units', 'normalized');
+orig_outer = get(fig, 'OuterPosition');
+set(fig, 'OuterPosition', [0 0 1 1]);
+exportgraphics(fig, fullfile(plot_dir, 'T4_2_composite_probing.png'), 'Resolution', 600);
+set(fig, 'OuterPosition', orig_outer);
+set(fig, 'Units', orig_pos);
 
+% --- Task 4.3: Tuned Composite Controller - Effect of Probing ---
+fig = figure('Name','T4.3 - Tuned Composite Adaptive Controller With Probing Signals');
+for j = 1:5
+    subplot(5,1,j);
+    plot(t3,  x3(:,4+j),  'b',  'LineWidth', 0.7); hold on;
+    plot(t4c, x4c(:,4+j), 'r--','LineWidth', 0.7);
+    yline(theta_true(j), 'k:', 'LineWidth', 1);
+    ylabel(['$' param_names{j} '$'], 'Interpreter', 'latex', 'FontSize', 14); grid on;
+    if j==1, title('Task 4.3: Tuned Composite Adaptive Controller - Effect of Probing Signals', 'Interpreter', 'latex', 'FontSize', 16); end
+    legend(['No Probing Signal $' param_names{j} '$'], ['Probing Signal $' param_names{j} '$'], ['True $' param_names{j} '$'], ...
+           'Location', 'best', 'Interpreter', 'latex', 'FontSize', 9);
+end
+xlabel('Time [s]', 'Interpreter', 'latex', 'FontSize', 14);
+orig_pos = get(fig, 'Units');
+set(fig, 'Units', 'normalized');
+orig_outer = get(fig, 'OuterPosition');
+set(fig, 'OuterPosition', [0 0 1 1]);
+exportgraphics(fig, fullfile(plot_dir, 'T4_3_tuned_composite_probing.png'), 'Resolution', 600);
+set(fig, 'OuterPosition', orig_outer);
+set(fig, 'Units', orig_pos);
+
+% Restore original font size
+set(0, 'DefaultAxesFontSize', orig_font_size);
+
+fprintf('All simulations complete.\n');
 %% ================================================================
 %  HELPER FUNCTIONS
 %  ================================================================

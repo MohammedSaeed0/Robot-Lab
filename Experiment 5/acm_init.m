@@ -65,7 +65,7 @@ Yfc_t2_0 = zeros(2,5);
 % Yfa_t3_0 = zeros(2,5);
 % Yfc_t3_0 = zeros(2,5);
 
-gamma_t3 =5;
+gamma_t3 = 5;
 Gamma_t3 = gamma_t3 * eye(5);
 Gamma_t3_0 = Gamma_t3;
 alpha_t3 = 0.5 * eye(2);

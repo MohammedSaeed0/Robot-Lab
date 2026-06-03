@@ -329,6 +329,40 @@ sgtitle('T4: Effect of Probing Signals on Parameter Convergence');
 
 fprintf('All simulations complete.\n');
 
+% T4c: Tuned Composite + probing
+x0_t4c = zeros(56,1);
+x0_t4c(32:56) = reshape(gamma3*eye(5),25,1);
+
+[t4c,x4c] = rk4_fixed( ...
+    @(t,x) dyn_T2(t,x,robot,alpha3,k_gain3,beta3,true), ...
+    T_sim, Ts, x0_t4c);
+
+fprintf('  T4c (tuned comp+probe): theta_hat = [%.3f %.3f %.3f %.3f %.3f]\n\n', ...
+        x4c(end,5:9));
+
+figure('Name','T4c - Effect of Probing on Tuned Composite');
+
+for j = 1:5
+    subplot(5,1,j);
+
+    plot(t3,  x3(:,4+j),  'b',  'LineWidth',0.7); hold on;
+    plot(t4c, x4c(:,4+j), 'r--','LineWidth',0.7);
+
+    yline(theta_true(j),'k:','LineWidth',1);
+
+    ylabel(param_names{j});
+    grid on;
+
+    if j == 1
+        title('Task 3: Tuned Composite Controller - Effect of Probing Signals');
+    end
+
+    legend('No Probe','Probe','True',...
+           'Location','east','FontSize',7);
+end
+
+xlabel('Time [s]');
+
 %% ================================================================
 %  HELPER FUNCTIONS
 %  ================================================================

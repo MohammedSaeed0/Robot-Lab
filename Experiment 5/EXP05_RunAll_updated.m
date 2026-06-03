@@ -58,6 +58,10 @@ fprintf('Gains (T3):    alpha=%.0f, k=%.0f, Gamma=%.1f*I, beta=%.1f\n\n',...
 %  ================================================================
 fprintf('=== TASK 1: Traditional Adaptive Controller ===\n');
 
+% Save original font size and set larger for Task 1 plots
+orig_font_size = 12;
+set(0, 'DefaultAxesFontSize', 14);
+
 % Initial state: [q1, q2, qdot1, qdot2, theta_hat(5)] = 9 states
 x0_t1 = zeros(9, 1);
 [t1, x1] = rk4_fixed(@(t,x) dyn_T1(t, x, robot, alpha, k_gain, gamma, false), ...
@@ -79,15 +83,15 @@ end
 % Plot T1 - Tracking Errors
 fig = figure('Name','T1 - Tracking Errors');
 subplot(2,1,1); plot(t1, e1(:,1), 'b', 'LineWidth', 0.7);
-ylabel('$e_1$ [rad]', 'Interpreter', 'latex');
-title('Task 1: Traditional Adaptive - Tracking Errors', 'Interpreter', 'latex');
+ylabel('$e_1$ [rad]', 'Interpreter', 'latex', 'FontSize', 14);
+title('Task 1: Traditional Adaptive - Tracking Errors', 'Interpreter', 'latex', 'FontSize', 16);
 grid on;
-legend('Joint 1 Tracking Error', 'Location', 'best', 'Interpreter', 'latex');
+legend('Joint 1 Tracking Error', 'Location', 'best', 'Interpreter', 'latex', 'FontSize', 13);
 subplot(2,1,2); plot(t1, e1(:,2), 'r', 'LineWidth', 0.7);
-ylabel('$e_2$ [rad]', 'Interpreter', 'latex');
-xlabel('Time [s]', 'Interpreter', 'latex');
+ylabel('$e_2$ [rad]', 'Interpreter', 'latex', 'FontSize', 14);
+xlabel('Time [s]', 'Interpreter', 'latex', 'FontSize', 14);
 grid on;
-legend('Joint 2 Tracking Error', 'Location', 'best', 'Interpreter', 'latex');
+legend('Joint 2 Tracking Error', 'Location', 'best', 'Interpreter', 'latex', 'FontSize', 13);
 orig_pos = get(fig, 'Units');
 set(fig, 'Units', 'normalized');
 orig_outer = get(fig, 'OuterPosition');
@@ -103,12 +107,12 @@ for j = 1:5
     subplot(5,1,j);
     plot(t1, x1(:,4+j), 'b', 'LineWidth', 0.7); hold on;
     yline(theta_true(j), 'r--', 'LineWidth', 1);
-    ylabel(['$' param_names{j} '$'], 'Interpreter', 'latex'); grid on;
-    if j==1, title('Task 1: Actual vs Estimated Parameters', 'Interpreter', 'latex'); end
+    ylabel(['$' param_names{j} '$'], 'Interpreter', 'latex', 'FontSize', 14); grid on;
+    if j==1, title('Task 1: Actual vs Estimated Parameters', 'Interpreter', 'latex', 'FontSize', 16); end
     legend(['Estimated $' param_names{j} '$'], ['True $' param_names{j} '$'], ...
-           'Location', 'east', 'Interpreter', 'latex');
+           'Location', 'east', 'Interpreter', 'latex', 'FontSize', 13);
 end
-xlabel('Time [s]', 'Interpreter', 'latex');
+xlabel('Time [s]', 'Interpreter', 'latex', 'FontSize', 14);
 orig_pos = get(fig, 'Units');
 set(fig, 'Units', 'normalized');
 orig_outer = get(fig, 'OuterPosition');
@@ -120,15 +124,15 @@ set(fig, 'Units', orig_pos);
 % Plot T1 - Control Torque
 fig = figure('Name','T1 - Control Torque');
 subplot(2,1,1); plot(t1, tau1(:,1), 'b', 'LineWidth', 0.5);
-ylabel('$\tau_1$ [Nm]', 'Interpreter', 'latex');
-title('Task 1: Control Torque', 'Interpreter', 'latex');
+ylabel('$\tau_1$ [Nm]', 'Interpreter', 'latex', 'FontSize', 14);
+title('Task 1: Control Torque', 'Interpreter', 'latex', 'FontSize', 16);
 grid on;
-legend('Control Torque Joint 1', 'Location', 'best', 'Interpreter', 'latex');
+legend('Control Torque Joint 1', 'Location', 'best', 'Interpreter', 'latex', 'FontSize', 13);
 subplot(2,1,2); plot(t1, tau1(:,2), 'r', 'LineWidth', 0.5);
-ylabel('$\tau_2$ [Nm]', 'Interpreter', 'latex');
-xlabel('Time [s]', 'Interpreter', 'latex');
+ylabel('$\tau_2$ [Nm]', 'Interpreter', 'latex', 'FontSize', 14);
+xlabel('Time [s]', 'Interpreter', 'latex', 'FontSize', 14);
 grid on;
-legend('Control Torque Joint 2', 'Location', 'best', 'Interpreter', 'latex');
+legend('Control Torque Joint 2', 'Location', 'best', 'Interpreter', 'latex', 'FontSize', 13);
 orig_pos = get(fig, 'Units');
 set(fig, 'Units', 'normalized');
 orig_outer = get(fig, 'OuterPosition');
@@ -137,10 +141,17 @@ exportgraphics(fig, fullfile(plot_dir, 'T1_control_torque.png'), 'Resolution', 6
 set(fig, 'OuterPosition', orig_outer);
 set(fig, 'Units', orig_pos);
 
+% Restore original font size for subsequent plots
+set(0, 'DefaultAxesFontSize', orig_font_size);
+
 %% ================================================================
 %  TASK 2: Composite Adaptive Controller
 %  ================================================================
 fprintf('=== TASK 2: Composite Adaptive Controller ===\n');
+
+% Save original font size and set larger for Task 2 plots
+orig_font_size = 12;
+set(0, 'DefaultAxesFontSize', 14);
 
 % State: [q(2) qdot(2) theta_hat(5) tau_f(2) Za(10) Zc(10) GLS(25)] = 56
 x0_t2 = zeros(56, 1);
@@ -155,29 +166,69 @@ fprintf('  Final tracking error: e1=%.5f, e2=%.5f\n', e2(end,1), e2(end,2));
 fprintf('  Final theta_hat: [%.3f %.3f %.3f %.3f %.3f]\n', x2(end,5:9));
 fprintf('  True theta:      [%.3f %.3f %.3f %.3f %.3f]\n\n', theta_true);
 
-% Plot T2
-figure('Name','T2 - Tracking Errors');
+% Plot T2 - Tracking Errors
+fig = figure('Name','T2 - Tracking Errors');
 subplot(2,1,1); plot(t2, e2(:,1), 'b', 'LineWidth', 0.7);
-ylabel('e_1 [rad]'); title('T2: Composite Adaptive - Tracking Errors'); grid on;
+ylabel('$e_1$ [rad]', 'Interpreter', 'latex', 'FontSize', 14);
+title('Task 2: Composite Adaptive - Tracking Errors', 'Interpreter', 'latex', 'FontSize', 16);
+grid on;
+legend('Joint 1 Tracking Error', 'Location', 'best', 'Interpreter', 'latex', 'FontSize', 13);
 subplot(2,1,2); plot(t2, e2(:,2), 'r', 'LineWidth', 0.7);
-ylabel('e_2 [rad]'); xlabel('Time [s]'); grid on;
+ylabel('$e_2$ [rad]', 'Interpreter', 'latex', 'FontSize', 14);
+xlabel('Time [s]', 'Interpreter', 'latex', 'FontSize', 14);
+grid on;
+legend('Joint 2 Tracking Error', 'Location', 'best', 'Interpreter', 'latex', 'FontSize', 13);
+orig_pos = get(fig, 'Units');
+set(fig, 'Units', 'normalized');
+orig_outer = get(fig, 'OuterPosition');
+set(fig, 'OuterPosition', [0 0 1 1]);
+exportgraphics(fig, fullfile(plot_dir, 'T2_tracking_errors.png'), 'Resolution', 600);
+set(fig, 'OuterPosition', orig_outer);
+set(fig, 'Units', orig_pos);
 
-figure('Name','T2 - Parameters');
+% Plot T2 - Parameters
+param_names = {'p_1','p_2','p_3','f_{d1}','f_{d2}'};
+fig = figure('Name','T2 - Parameters');
 for j = 1:5
     subplot(5,1,j);
     plot(t2, x2(:,4+j), 'b', 'LineWidth', 0.7); hold on;
     yline(theta_true(j), 'r--', 'LineWidth', 1);
-    ylabel(param_names{j}); grid on;
-    if j==1, title('T2: Actual vs Estimated Parameters'); end
-    legend('Estimated','True','Location','east');
+    ylabel(['$' param_names{j} '$'], 'Interpreter', 'latex', 'FontSize', 14); grid on;
+    if j==1, title('Task 2: Actual vs Estimated Parameters', 'Interpreter', 'latex', 'FontSize', 16); end
+    legend(['Estimated $' param_names{j} '$'], ['True $' param_names{j} '$'], ...
+           'Location', 'east', 'Interpreter', 'latex', 'FontSize', 13);
 end
-xlabel('Time [s]');
+xlabel('Time [s]', 'Interpreter', 'latex', 'FontSize', 14);
+orig_pos = get(fig, 'Units');
+set(fig, 'Units', 'normalized');
+orig_outer = get(fig, 'OuterPosition');
+set(fig, 'OuterPosition', [0 0 1 1]);
+exportgraphics(fig, fullfile(plot_dir, 'T2_parameters.png'), 'Resolution', 600);
+set(fig, 'OuterPosition', orig_outer);
+set(fig, 'Units', orig_pos);
 
-figure('Name','T2 - Control Torque');
+% Plot T2 - Control Torque
+fig = figure('Name','T2 - Control Torque');
 subplot(2,1,1); plot(t2, tau2(:,1), 'b', 'LineWidth', 0.5);
-ylabel('\tau_1 [Nm]'); title('T2: Control Torque'); grid on;
+ylabel('$\tau_1$ [Nm]', 'Interpreter', 'latex', 'FontSize', 14);
+title('Task 2: Control Torque', 'Interpreter', 'latex', 'FontSize', 16);
+grid on;
+legend('Control Torque Joint 1', 'Location', 'best', 'Interpreter', 'latex', 'FontSize', 13);
 subplot(2,1,2); plot(t2, tau2(:,2), 'r', 'LineWidth', 0.5);
-ylabel('\tau_2 [Nm]'); xlabel('Time [s]'); grid on;
+ylabel('$\tau_2$ [Nm]', 'Interpreter', 'latex', 'FontSize', 14);
+xlabel('Time [s]', 'Interpreter', 'latex', 'FontSize', 14);
+grid on;
+legend('Control Torque Joint 2', 'Location', 'best', 'Interpreter', 'latex', 'FontSize', 13);
+orig_pos = get(fig, 'Units');
+set(fig, 'Units', 'normalized');
+orig_outer = get(fig, 'OuterPosition');
+set(fig, 'OuterPosition', [0 0 1 1]);
+exportgraphics(fig, fullfile(plot_dir, 'T2_control_torque.png'), 'Resolution', 600);
+set(fig, 'OuterPosition', orig_outer);
+set(fig, 'Units', orig_pos);
+
+% Restore original font size for subsequent plots
+set(0, 'DefaultAxesFontSize', orig_font_size);
 
 %% ================================================================
 %  TASK 3: Tuned Composite Controller

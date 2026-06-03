@@ -43,10 +43,10 @@ T_sim  = 20;       % Simulation time [s]
 % gamma3  = 5.0;
 % beta3   = 10.0;
 
-alpha3  = 0.5;
-k_gain3 = 10;
-gamma3  = 5.0;
-beta3   = 0.3;
+alpha3  = 4;
+k_gain3 = 20;
+gamma3  = 10;
+beta3   = 1;
 
 fprintf('Gains (T1/T2): alpha=%.0f, k=%.0f, Gamma=%.1f*I, beta=%.1f\n',...
     alpha, k_gain, gamma, beta);

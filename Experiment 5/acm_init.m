@@ -32,14 +32,6 @@ alpha_t1 = 1 * eye(2);
 k_t1 = 10;
 K_t1 = k_t1*eye(2);
 
-% % Melissa gains
-% gamma_t1 = 1;
-% Gamma_t1 = gamma_t1 * eye(5);
-% alpha_t1 = 10 * eye(2);
-% k_t1 = 50;
-% K_t1 = k_t1 * eye(2);
-% Notes on probing: effect decreases if higher alpha, for ex: alpha = 10
-
 %% Task 2 gains
 Gamma_t2_0 = Gamma_t1;
 alpha_t2 = alpha_t1;
@@ -49,31 +41,27 @@ tau_f_t2_0 = [0;0];
 Yfa_t2_0 = zeros(2,5);
 Yfc_t2_0 = zeros(2,5);
 
-% % Melissa gains
-% Gamma_t2_0 = Gamma_t1;
-% alpha_t2 = alpha_t1;
-% K_t2 = K_t1;
-% beta_t2 = 5;
-% tau_f_t2_0 = [0;0];
-
 %% Task 3 gains
-% Gamma_t3_0 = Gamma_t1;
-% alpha_t3 = alpha_t1;
-% K_t3 = K_t1;
-% beta_t3 = 0.2;
+% gamma_t3 = 5;
+% Gamma_t3 = gamma_t3 * eye(5);
+% Gamma_t3_0 = Gamma_t3;
+% alpha_t3 = 0.5 * eye(2);
+% k_t3 = 10;
+% K_t3 = k_t3*eye(2);
+% beta_t3 = 0.3;
 % tau_f_t3_0 = [0;0];
 % Yfa_t3_0 = zeros(2,5);
 % Yfc_t3_0 = zeros(2,5);
 
-gamma_t3 = 5;
+gamma_t3 = 10;
 Gamma_t3 = gamma_t3 * eye(5);
 Gamma_t3_0 = Gamma_t3;
-alpha_t3 = 0.5 * eye(2);
-k_t3 = 10;
+alpha_t3 = 4 * eye(2);
+k_t3 = 20;
 K_t3 = k_t3*eye(2);
-beta_t3 = 0.3;
+beta_t3 = 1;
 tau_f_t3_0 = [0;0];
 Yfa_t3_0 = zeros(2,5);
 Yfc_t3_0 = zeros(2,5);
 
-%% NOTE: TASK 4 GAINS ARE SIMPLY THE SAME AS TASK 1 AND TASK 2 GAINS BUT ADD A PROBING SIGNAL
+% NOTE: TASK 4 GAINS ARE SIMPLY THE SAME AS TASKS 1,2,3 GAINS BUT ADD A PROBING SIGNAL

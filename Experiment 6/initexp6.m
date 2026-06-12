@@ -99,6 +99,17 @@ eig(A + B*k_T)
 % Define setpoint angle 
 Angle_des = 1;
 
+%% Task 3
+
+% Observer initial condition
+x_hat_init_T3 = [0;0;0];
+
+% Integral initial condition
+integral_init = 0;
+
+% Define the integrator gain
+kI = 1.5;
+
 
 
 

@@ -110,6 +110,26 @@ integral_init = 0;
 % Define the integrator gain
 kI = 1.5;
 
+%% Task 4 
+
+% Observer initial condition
+x_hat_init_T4 = [0;0;0;0];
+
+% Define new system matrices for T4
+A_T4 = [A , B; zeros(1,3), 0];
+B_T4 = [B ; 0];
+C_T4 = [C , 0];
+D_T4 = 0;
+sys_poles_T4 = eig(A_T4);
+
+% Find observer gain based on new linearized system
+obs_poles_T4 = real(sys_poles_T4)*3 + imag(sys_poles_T4)*1i;
+obs_poles_T4(obs_poles_T4 == 0) = -7;  % move zero pole to negative value - associated with xs
+h_T4 = place(A_T4', C_T4', obs_poles_T4).';
+
+% Define external torque
+ext_torque_T4 = 0.2;
+
 
 
 

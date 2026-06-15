@@ -38,12 +38,14 @@ lin_sys = ss(A,B,C,D);
 %% Task 1
 
 % Observer initial condition
-x_hat_init_T1 = [0;0;0];
+%x_hat_init_T1 = [0;0;0];
+x_hat_init_T1 = [0.5;0.5;2.0];
 
 % Design the observer gain 
 % Scale only real parts, keep imaginary parts reasonable
 sys_poles = eig(A);
-obs_poles = real(sys_poles)*3 + imag(sys_poles)*1i;
+%obs_poles = real(sys_poles)*3 + imag(sys_poles)*1i;
+obs_poles = [-12, -14, -16];
 h = place(A', C', obs_poles).';
 
 
@@ -108,7 +110,8 @@ x_hat_init_T3 = [0;0;0];
 integral_init = 0;
 
 % Define the integrator gain
-kI = 1.5;
+% kI = 1.5;
+kI = 1.0;
 
 %% Task 4 
 
@@ -123,8 +126,9 @@ D_T4 = 0;
 sys_poles_T4 = eig(A_T4);
 
 % Find observer gain based on new linearized system
-obs_poles_T4 = real(sys_poles_T4)*3 + imag(sys_poles_T4)*1i;
-obs_poles_T4(obs_poles_T4 == 0) = -7;  % move zero pole to negative value - associated with xs
+% obs_poles_T4 = real(sys_poles_T4)*3 + imag(sys_poles_T4)*1i;
+% obs_poles_T4(obs_poles_T4 == 0) = -7;  % move zero pole to negative value - associated with xs
+obs_poles_T4 = [-20, -22, -24, -26];
 h_T4 = place(A_T4', C_T4', obs_poles_T4).';
 
 % Define external torque

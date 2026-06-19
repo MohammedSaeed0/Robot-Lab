@@ -17,3 +17,29 @@ I_com2 = diag([1/12*m2*(h1^2 + h1^2), 1/12*m2*(l2^2 + h1^2), 1/12*m2*(l2^2 + h1^
 [I2xx, I2xy, I2xz, I2yy, I2yz, I2zz] = deal(I_com2(1,1),I_com2(1,2),I_com2(1,3),I_com2(2,2),I_com2(2,3),I_com2(3,3));
 
 T_s=0.001;
+
+%% Task 1
+tau_t1 = [0.5 ; 3.0]; 
+
+%% Task 2
+% Desired angles
+q1_des_t2 = 0.25;
+q2_des_t2 = 0.4;
+
+% Desired velocities
+q1_dot_des_t2 = 0;
+q2_dot_des_t2 = 0;
+
+% Gains for Task 2.1
+k_t2_1 = 10;
+K_t2_1 = k_t2_1 * eye(2);
+
+% Gains for Task 2.2
+k_t2_2 = 25;
+K_t2_2 = k_t2_2 * eye(2);
+
+% Gains for Task 2.3
+k_t2_3 = 50;
+K_t2_3 = k_t2_3 * eye(2);
+d_t2_3 = 5;
+D_t2_3 = d_t2_3 * eye(2);

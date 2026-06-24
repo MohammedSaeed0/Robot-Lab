@@ -385,17 +385,32 @@ fprintf('  T2 comparison plot saved.\n');
 %% =====================================================================
 fprintf('\nSimulating T3: Cartesian Impedance Control...\n');
 
-tspan3 = [0 10];
+tspan3 = [0 3];
 x0_T3 = [0; 0; 0; 0];
 
 % T3c: Different gain configurations
+% T3c: Different gain configurations
 gain_configs = {
-    struct('kx',100, 'ky',100, 'kphi',50,  'dx',20, 'dy',20, 'dphi',10, 'label','Balanced $K=100/50$');
-    struct('kx',200, 'ky',200, 'kphi',100, 'dx',30, 'dy',30, 'dphi',15, 'label','High $K=200/100$');
-    struct('kx',50,  'ky',50,  'kphi',25,  'dx',10, 'dy',10, 'dphi',5,  'label','Low $K=50/25$');
-    struct('kx',200, 'ky',200, 'kphi',0,   'dx',30, 'dy',30, 'dphi',0,  'label','$K_{\phi}=0$ ($x,y$ only)');
-};
+    struct('kx',100, 'ky',100, 'kphi',50, ...
+           'dx',20, 'dy',20, 'dphi',10, ...
+           'label','Balanced');
 
+    struct('kx',300, 'ky',300, 'kphi',10, ...
+           'dx',30, 'dy',30, 'dphi',5, ...
+           'label','$x,y$ priority');
+
+    struct('kx',300, 'ky',30, 'kphi',300, ...
+           'dx',30, 'dy',10, 'dphi',30, ...
+           'label','$x,\phi$ priority');
+
+    struct('kx',30, 'ky',300, 'kphi',300, ...
+           'dx',10, 'dy',30, 'dphi',30, ...
+           'label','$y,\phi$ priority');
+
+    struct('kx',300, 'ky',300, 'kphi',0, ...
+           'dx',30, 'dy',30, 'dphi',0, ...
+           'label','$K_{\phi}=0$ ($x,y$ only)');
+};
 figure('Position', [100 100 1100 800]);
 colors_3 = lines(length(gain_configs));
 
@@ -426,20 +441,20 @@ for j = 1:length(gain_configs)
 end
 
 subplot(3,1,1);
-yline(x_ref, 'k:', 'LineWidth', 1.0);
+yline(x_ref, '--', 'LineWidth', 1.5);
 ylabel('$x_E$ (m)', 'Interpreter', 'latex');
 title('T3c: Cartesian Impedance Control, $x_s = [0.9,\ 0.9,\ \pi/2]^T$', 'Interpreter', 'latex');
 legend(cellfun(@(c) c.label, gain_configs, 'UniformOutput', false), ...
        'Location', 'best', 'Interpreter', 'latex');
 grid on;
 subplot(3,1,2);
-yline(y_ref, 'k:', 'LineWidth', 1.0);
+yline(y_ref, '--', 'LineWidth', 1.5);
 ylabel('$y_E$ (m)', 'Interpreter', 'latex');
 legend(cellfun(@(c) c.label, gain_configs, 'UniformOutput', false), ...
        'Location', 'best', 'Interpreter', 'latex');
 grid on;
 subplot(3,1,3);
-yline(phi_ref, 'k:', 'LineWidth', 1.0);
+yline(phi_ref, '--', 'LineWidth', 1.5);
 ylabel('$\phi_E$ (rad)', 'Interpreter', 'latex');
 xlabel('Time (s)', 'Interpreter', 'latex');
 legend(cellfun(@(c) c.label, gain_configs, 'UniformOutput', false), ...
@@ -483,7 +498,7 @@ plot((l1+l2)*cos(theta_ws), (l1+l2)*sin(theta_ws), 'k--', 'LineWidth', 0.5);
 plot(abs(l1-l2)*cos(theta_ws), abs(l1-l2)*sin(theta_ws), 'k--', 'LineWidth', 0.5);
 xlabel('$x$ (m)', 'Interpreter', 'latex');
 ylabel('$y$ (m)', 'Interpreter', 'latex');
-title('T3: End-Effector Trajectory in Workspace', 'Interpreter', 'latex');
+title('T3: End-Effector Trajectory in Workspace (Balanced Gains)', 'Interpreter', 'latex');
 legend('Trajectory', 'Target $x_s$', 'Start', 'Final', ...
        'Location', 'best', 'Interpreter', 'latex');
 axis equal; grid on;

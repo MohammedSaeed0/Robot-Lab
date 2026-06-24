@@ -1,3 +1,4 @@
+
 %% EXP07 - ICR: Simulation and Plotting Script
 %  Simulates all tasks using ode45 with full nonlinear 2-link robot dynamics
 %  Generates publication-quality plots for the report
@@ -34,13 +35,13 @@ x0_T1 = [0; 0; 0; 0]; % [q1, q2, q1_dot, q2_dot]
 figure('Position', [100 100 1000 600]);
 subplot(2,1,1);
 plot(t1a, y1a(:,1), 'b-', 'LineWidth', 1.5);
-ylabel('q_1 (rad)');
-title('T1: With Gravity Compensation — External Torque Pulse [0.5, 3.0] Nm, t = [0, 0.2] s');
+ylabel('$q_1$ (rad)', 'Interpreter', 'latex');
+title('T1: With Gravity Compensation --- External Torque Pulse [0.5, 3.0] Nm, $t = [0, 0.2]$ s', 'Interpreter', 'latex');
 grid on;
 subplot(2,1,2);
 plot(t1a, y1a(:,2), 'b-', 'LineWidth', 1.5);
-ylabel('q_2 (rad)');
-xlabel('Time (s)');
+ylabel('$q_2$ (rad)', 'Interpreter', 'latex');
+xlabel('Time (s)', 'Interpreter', 'latex');
 grid on;
 print('-dpng', '-r150', fullfile(fig_dir, 'T1_with_gravity_comp.png'));
 fprintf('  T1 (with grav. comp.) plot saved.\n');
@@ -50,13 +51,13 @@ fprintf('  Final q1=%.4f, q2=%.4f rad\n', y1a(end,1), y1a(end,2));
 figure('Position', [100 100 1000 600]);
 subplot(2,1,1);
 plot(t1b, y1b(:,1), 'r-', 'LineWidth', 1.5);
-ylabel('q_1 (rad)');
-title('T1: Without Gravity Compensation — External Torque Pulse [0.5, 3.0] Nm, t = [0, 0.2] s');
+ylabel('$q_1$ (rad)', 'Interpreter', 'latex');
+title('T1: Without Gravity Compensation --- External Torque Pulse [0.5, 3.0] Nm, $t = [0, 0.2]$ s', 'Interpreter', 'latex');
 grid on;
 subplot(2,1,2);
 plot(t1b, y1b(:,2), 'r-', 'LineWidth', 1.5);
-ylabel('q_2 (rad)');
-xlabel('Time (s)');
+ylabel('$q_2$ (rad)', 'Interpreter', 'latex');
+xlabel('Time (s)', 'Interpreter', 'latex');
 grid on;
 print('-dpng', '-r150', fullfile(fig_dir, 'T1_without_gravity_comp.png'));
 fprintf('  T1 (without grav. comp.) plot saved.\n');
@@ -64,7 +65,7 @@ fprintf('  Final q1=%.4f, q2=%.4f rad\n', y1b(end,1), y1b(end,2));
 
 %% =====================================================================
 %  T2a: STIFFNESS CONTROL F = K*Delta_q, NO FRICTION
-%  =====================================================================
+%% =====================================================================
 fprintf('\nSimulating T2a: Stiffness Control (no friction)...\n');
 
 tspan2 = [0 10];
@@ -82,11 +83,11 @@ for j = 1:length(K_values_T2a)
     plot(t2a, y2a(:,1), '-', 'Color', colors(j,:), 'LineWidth', 1.2); hold on;
 end
 yline(q1_d, 'k:', 'LineWidth', 1.0);
-ylabel('q_1 (rad)');
-title('T2a: Stiffness Control F = K \Delta q (no friction, no gravity comp.)');
-leg = arrayfun(@(v) sprintf('K = %d', v), K_values_T2a, 'UniformOutput', false);
-leg{end+1} = 'q_{1,d}';
-legend(leg, 'Location', 'best');
+ylabel('$q_1$ (rad)', 'Interpreter', 'latex');
+title('T2a: Stiffness Control $F = K \Delta q$ (no friction, no gravity comp.)', 'Interpreter', 'latex');
+leg = arrayfun(@(v) sprintf('$K = %d$', v), K_values_T2a, 'UniformOutput', false);
+leg{end+1} = '$q_{1,d}$';
+legend(leg, 'Location', 'best', 'Interpreter', 'latex');
 grid on;
 
 subplot(2,1,2);
@@ -98,11 +99,11 @@ for j = 1:length(K_values_T2a)
     plot(t2a, y2a(:,2), '-', 'Color', colors(j,:), 'LineWidth', 1.2); hold on;
 end
 yline(q2_d, 'k:', 'LineWidth', 1.0);
-ylabel('q_2 (rad)');
-xlabel('Time (s)');
-leg2 = arrayfun(@(v) sprintf('K = %d', v), K_values_T2a, 'UniformOutput', false);
-leg2{end+1} = 'q_{2,d}';
-legend(leg2, 'Location', 'best');
+ylabel('$q_2$ (rad)', 'Interpreter', 'latex');
+xlabel('Time (s)', 'Interpreter', 'latex');
+leg2 = arrayfun(@(v) sprintf('$K = %d$', v), K_values_T2a, 'UniformOutput', false);
+leg2{end+1} = '$q_{2,d}$';
+legend(leg2, 'Location', 'best', 'Interpreter', 'latex');
 grid on;
 print('-dpng', '-r150', fullfile(fig_dir, 'T2a_stiffness_no_grav.png'));
 fprintf('  T2a (no grav. comp.) plot saved.\n');
@@ -118,11 +119,11 @@ for j = 1:length(K_values_T2a)
     plot(t2a, y2a(:,1), '-', 'Color', colors(j,:), 'LineWidth', 1.2); hold on;
 end
 yline(q1_d, 'k:', 'LineWidth', 1.0);
-ylabel('q_1 (rad)');
-title('T2a: Stiffness Control F = K \Delta q (no friction, WITH gravity comp.)');
-leg = arrayfun(@(v) sprintf('K = %d', v), K_values_T2a, 'UniformOutput', false);
-leg{end+1} = 'q_{1,d}';
-legend(leg, 'Location', 'best');
+ylabel('$q_1$ (rad)', 'Interpreter', 'latex');
+title('T2a: Stiffness Control $F = K \Delta q$ (no friction, WITH gravity comp.)', 'Interpreter', 'latex');
+leg = arrayfun(@(v) sprintf('$K = %d$', v), K_values_T2a, 'UniformOutput', false);
+leg{end+1} = '$q_{1,d}$';
+legend(leg, 'Location', 'best', 'Interpreter', 'latex');
 grid on;
 
 subplot(2,1,2);
@@ -134,18 +135,18 @@ for j = 1:length(K_values_T2a)
     plot(t2a, y2a(:,2), '-', 'Color', colors(j,:), 'LineWidth', 1.2); hold on;
 end
 yline(q2_d, 'k:', 'LineWidth', 1.0);
-ylabel('q_2 (rad)');
-xlabel('Time (s)');
-leg2 = arrayfun(@(v) sprintf('K = %d', v), K_values_T2a, 'UniformOutput', false);
-leg2{end+1} = 'q_{2,d}';
-legend(leg2, 'Location', 'best');
+ylabel('$q_2$ (rad)', 'Interpreter', 'latex');
+xlabel('Time (s)', 'Interpreter', 'latex');
+leg2 = arrayfun(@(v) sprintf('$K = %d$', v), K_values_T2a, 'UniformOutput', false);
+leg2{end+1} = '$q_{2,d}$';
+legend(leg2, 'Location', 'best', 'Interpreter', 'latex');
 grid on;
 print('-dpng', '-r150', fullfile(fig_dir, 'T2a_stiffness_with_grav.png'));
 fprintf('  T2a (with grav. comp.) plot saved.\n');
 
 %% =====================================================================
 %  T2b: STIFFNESS CONTROL WITH FRICTION, NO GRAVITY COMP
-%  =====================================================================
+%% =====================================================================
 fprintf('\nSimulating T2b: Stiffness + Friction (no gravity comp.)...\n');
 
 figure('Position', [100 100 1000 600]);
@@ -163,11 +164,11 @@ for j = 1:length(K_vals_2b)
         K_val, y2b(end,1), abs(q1_d-y2b(end,1)), y2b(end,2), abs(q2_d-y2b(end,2)));
 end
 yline(q1_d, 'k:', 'LineWidth', 1.0);
-ylabel('q_1 (rad)');
-title(sprintf('T2b: F = K \\Delta q, friction = %.1f, no gravity comp.', d_fric));
-leg = arrayfun(@(v) sprintf('K = %d', v), K_vals_2b, 'UniformOutput', false);
-leg{end+1} = 'q_{1,d}';
-legend(leg, 'Location', 'best');
+ylabel('$q_1$ (rad)', 'Interpreter', 'latex');
+title(sprintf('T2b: $F = K \\Delta q$, friction $= %.1f$, no gravity comp.', d_fric), 'Interpreter', 'latex');
+leg = arrayfun(@(v) sprintf('$K = %d$', v), K_vals_2b, 'UniformOutput', false);
+leg{end+1} = '$q_{1,d}$';
+legend(leg, 'Location', 'best', 'Interpreter', 'latex');
 grid on;
 
 subplot(2,1,2);
@@ -179,18 +180,18 @@ for j = 1:length(K_vals_2b)
     plot(t2b, y2b(:,2), '-', 'Color', colors_2b(j,:), 'LineWidth', 1.2); hold on;
 end
 yline(q2_d, 'k:', 'LineWidth', 1.0);
-ylabel('q_2 (rad)');
-xlabel('Time (s)');
-leg2 = arrayfun(@(v) sprintf('K = %d', v), K_vals_2b, 'UniformOutput', false);
-leg2{end+1} = 'q_{2,d}';
-legend(leg2, 'Location', 'best');
+ylabel('$q_2$ (rad)', 'Interpreter', 'latex');
+xlabel('Time (s)', 'Interpreter', 'latex');
+leg2 = arrayfun(@(v) sprintf('$K = %d$', v), K_vals_2b, 'UniformOutput', false);
+leg2{end+1} = '$q_{2,d}$';
+legend(leg2, 'Location', 'best', 'Interpreter', 'latex');
 grid on;
 print('-dpng', '-r150', fullfile(fig_dir, 'T2b_friction_no_grav.png'));
 fprintf('  T2b plot saved.\n');
 
 %% =====================================================================
 %  T2c: IMPEDANCE CONTROL F = K*Dq + D*Dq_dot, FRICTION + GRAV COMP
-%  =====================================================================
+%% =====================================================================
 fprintf('\nSimulating T2c: Impedance Control (friction + gravity comp.)...\n');
 
 figure('Position', [100 100 1000 600]);
@@ -207,11 +208,11 @@ for j = 1:length(D_values_T2c)
         D_val, y2c(end,1), abs(q1_d-y2c(end,1)), y2c(end,2), abs(q2_d-y2c(end,2)));
 end
 yline(q1_d, 'k:', 'LineWidth', 1.0);
-ylabel('q_1 (rad)');
-title(sprintf('T2c: F = K \\Delta q + D \\Delta \\dot{q}, K=%d, friction=%.1f, gravity comp. ON', K_T2c, d_fric));
-leg = arrayfun(@(v) sprintf('D = %d', v), D_values_T2c, 'UniformOutput', false);
-leg{end+1} = 'q_{1,d}';
-legend(leg, 'Location', 'best');
+ylabel('$q_1$ (rad)', 'Interpreter', 'latex');
+title(sprintf('T2c: $F = K \\Delta q + D \\Delta \\dot{q}$, $K=%d$, friction $=%.1f$, gravity comp. ON', K_T2c, d_fric), 'Interpreter', 'latex');
+leg = arrayfun(@(v) sprintf('$D = %d$', v), D_values_T2c, 'UniformOutput', false);
+leg{end+1} = '$q_{1,d}$';
+legend(leg, 'Location', 'best', 'Interpreter', 'latex');
 grid on;
 
 subplot(2,1,2);
@@ -223,18 +224,18 @@ for j = 1:length(D_values_T2c)
     plot(t2c, y2c(:,2), '-', 'Color', colors_2c(j,:), 'LineWidth', 1.2); hold on;
 end
 yline(q2_d, 'k:', 'LineWidth', 1.0);
-ylabel('q_2 (rad)');
-xlabel('Time (s)');
-leg2 = arrayfun(@(v) sprintf('D = %d', v), D_values_T2c, 'UniformOutput', false);
-leg2{end+1} = 'q_{2,d}';
-legend(leg2, 'Location', 'best');
+ylabel('$q_2$ (rad)', 'Interpreter', 'latex');
+xlabel('Time (s)', 'Interpreter', 'latex');
+leg2 = arrayfun(@(v) sprintf('$D = %d$', v), D_values_T2c, 'UniformOutput', false);
+leg2{end+1} = '$q_{2,d}$';
+legend(leg2, 'Location', 'best', 'Interpreter', 'latex');
 grid on;
 print('-dpng', '-r150', fullfile(fig_dir, 'T2c_impedance.png'));
 fprintf('  T2c plot saved.\n');
 
 %% =====================================================================
 %  T2 COMPARISON: All three systems side by side
-%  =====================================================================
+%% =====================================================================
 fprintf('\nGenerating T2 comparison plot...\n');
 
 K_comp = 50;
@@ -261,10 +262,11 @@ plot(ta, ya(:,1), 'b-', 'LineWidth', 1.2); hold on;
 plot(tb, yb(:,1), 'r-', 'LineWidth', 1.2);
 plot(tc, yc(:,1), 'g-', 'LineWidth', 1.5);
 yline(q1_d, 'k:', 'LineWidth', 1.0);
-ylabel('q_1 (rad)');
-title(sprintf('T2 Comparison: K=%d, D=%d (for system c)', K_comp, D_comp));
-legend('(a) K only, no fric., no grav.', '(b) K, friction, no grav.', ...
-       '(c) K+D, friction, grav. comp.', 'q_{1,d}', 'Location', 'best');
+ylabel('$q_1$ (rad)', 'Interpreter', 'latex');
+title(sprintf('T2 Comparison: $K=%d$, $D=%d$ (for system c)', K_comp, D_comp), 'Interpreter', 'latex');
+legend('(a) $K$ only, no fric., no grav.', '(b) $K$, friction, no grav.', ...
+       '(c) $K$+$D$, friction, grav. comp.', '$q_{1,d}$', ...
+       'Location', 'best', 'Interpreter', 'latex');
 grid on;
 
 subplot(2,1,2);
@@ -272,17 +274,18 @@ plot(ta, ya(:,2), 'b-', 'LineWidth', 1.2); hold on;
 plot(tb, yb(:,2), 'r-', 'LineWidth', 1.2);
 plot(tc, yc(:,2), 'g-', 'LineWidth', 1.5);
 yline(q2_d, 'k:', 'LineWidth', 1.0);
-ylabel('q_2 (rad)');
-xlabel('Time (s)');
-legend('(a) K only, no fric., no grav.', '(b) K, friction, no grav.', ...
-       '(c) K+D, friction, grav. comp.', 'q_{2,d}', 'Location', 'best');
+ylabel('$q_2$ (rad)', 'Interpreter', 'latex');
+xlabel('Time (s)', 'Interpreter', 'latex');
+legend('(a) $K$ only, no fric., no grav.', '(b) $K$, friction, no grav.', ...
+       '(c) $K$+$D$, friction, grav. comp.', '$q_{2,d}$', ...
+       'Location', 'best', 'Interpreter', 'latex');
 grid on;
 print('-dpng', '-r150', fullfile(fig_dir, 'T2_comparison.png'));
 fprintf('  T2 comparison plot saved.\n');
 
 %% =====================================================================
 %  T3: CARTESIAN IMPEDANCE CONTROL
-%  =====================================================================
+%% =====================================================================
 fprintf('\nSimulating T3: Cartesian Impedance Control...\n');
 
 tspan3 = [0 10];
@@ -290,10 +293,10 @@ x0_T3 = [0; 0; 0; 0];
 
 % T3c: Different gain configurations
 gain_configs = {
-    struct('kx',100, 'ky',100, 'kphi',50,  'dx',20, 'dy',20, 'dphi',10, 'label','Balanced K=100/50');
-    struct('kx',200, 'ky',200, 'kphi',100, 'dx',30, 'dy',30, 'dphi',15, 'label','High K=200/100');
-    struct('kx',50,  'ky',50,  'kphi',25,  'dx',10, 'dy',10, 'dphi',5,  'label','Low K=50/25');
-    struct('kx',200, 'ky',200, 'kphi',0,   'dx',30, 'dy',30, 'dphi',0,  'label','K_{phi}=0 (x,y only)');
+    struct('kx',100, 'ky',100, 'kphi',50,  'dx',20, 'dy',20, 'dphi',10, 'label','Balanced $K=100/50$');
+    struct('kx',200, 'ky',200, 'kphi',100, 'dx',30, 'dy',30, 'dphi',15, 'label','High $K=200/100$');
+    struct('kx',50,  'ky',50,  'kphi',25,  'dx',10, 'dy',10, 'dphi',5,  'label','Low $K=50/25$');
+    struct('kx',200, 'ky',200, 'kphi',0,   'dx',30, 'dy',30, 'dphi',0,  'label','$K_{\phi}=0$ ($x,y$ only)');
 };
 
 figure('Position', [100 100 1100 800]);
@@ -327,23 +330,23 @@ end
 
 subplot(3,1,1);
 yline(x_ref, 'k:', 'LineWidth', 1.0);
-ylabel('x_E (m)');
-title('T3c: Cartesian Impedance Control, x_s = [0.9, 0.9, \pi/2]^T');
+ylabel('$x_E$ (m)', 'Interpreter', 'latex');
+title('T3c: Cartesian Impedance Control, $x_s = [0.9,\ 0.9,\ \pi/2]^T$', 'Interpreter', 'latex');
 legend(cellfun(@(c) c.label, gain_configs, 'UniformOutput', false), ...
-       'Location', 'best');
+       'Location', 'best', 'Interpreter', 'latex');
 grid on;
 subplot(3,1,2);
 yline(y_ref, 'k:', 'LineWidth', 1.0);
-ylabel('y_E (m)');
+ylabel('$y_E$ (m)', 'Interpreter', 'latex');
 legend(cellfun(@(c) c.label, gain_configs, 'UniformOutput', false), ...
-       'Location', 'best');
+       'Location', 'best', 'Interpreter', 'latex');
 grid on;
 subplot(3,1,3);
 yline(phi_ref, 'k:', 'LineWidth', 1.0);
-ylabel('\phi_E (rad)');
-xlabel('Time (s)');
+ylabel('$\phi_E$ (rad)', 'Interpreter', 'latex');
+xlabel('Time (s)', 'Interpreter', 'latex');
 legend(cellfun(@(c) c.label, gain_configs, 'UniformOutput', false), ...
-       'Location', 'best');
+       'Location', 'best', 'Interpreter', 'latex');
 grid on;
 print('-dpng', '-r150', fullfile(fig_dir, 'T3c_cartesian.png'));
 fprintf('  T3c Cartesian plot saved.\n');
@@ -359,13 +362,13 @@ Dc = diag([gc.dx, gc.dy, gc.dphi]);
 
 subplot(2,1,1);
 plot(t3j, y3j(:,1), 'b-', 'LineWidth', 1.5);
-ylabel('q_1 (rad)');
-title(sprintf('T3: Joint Angles under Cartesian Impedance (%s)', gc.label));
+ylabel('$q_1$ (rad)', 'Interpreter', 'latex');
+title(sprintf('T3: Joint Angles under Cartesian Impedance (%s)', gc.label), 'Interpreter', 'latex');
 grid on;
 subplot(2,1,2);
 plot(t3j, y3j(:,2), 'b-', 'LineWidth', 1.5);
-ylabel('q_2 (rad)');
-xlabel('Time (s)');
+ylabel('$q_2$ (rad)', 'Interpreter', 'latex');
+xlabel('Time (s)', 'Interpreter', 'latex');
 grid on;
 print('-dpng', '-r150', fullfile(fig_dir, 'T3_joint_angles.png'));
 
@@ -381,10 +384,11 @@ plot(x_E_j(end), y_E_j(end), 'bs', 'MarkerSize', 10, 'MarkerFaceColor', 'b');
 theta_ws = linspace(0, 2*pi, 200);
 plot((l1+l2)*cos(theta_ws), (l1+l2)*sin(theta_ws), 'k--', 'LineWidth', 0.5);
 plot(abs(l1-l2)*cos(theta_ws), abs(l1-l2)*sin(theta_ws), 'k--', 'LineWidth', 0.5);
-xlabel('x (m)');
-ylabel('y (m)');
-title('T3: End-Effector Trajectory in Workspace');
-legend('Trajectory', 'Target x_s', 'Start', 'Final', 'Location', 'best');
+xlabel('$x$ (m)', 'Interpreter', 'latex');
+ylabel('$y$ (m)', 'Interpreter', 'latex');
+title('T3: End-Effector Trajectory in Workspace', 'Interpreter', 'latex');
+legend('Trajectory', 'Target $x_s$', 'Start', 'Final', ...
+       'Location', 'best', 'Interpreter', 'latex');
 axis equal; grid on;
 print('-dpng', '-r150', fullfile(fig_dir, 'T3_workspace.png'));
 fprintf('  T3 workspace plot saved.\n');
@@ -393,7 +397,7 @@ fprintf('\n========== All Simulations Complete ==========\n');
 
 %% =====================================================================
 %  ODE FUNCTIONS
-%  =====================================================================
+%% =====================================================================
 
 function dxdt = robot_ode(t, x, m1, m2, l1, l2, lc1, lc2, I1zz, I2zz, ...
                           g_val, d_fric, grav_comp, q_d, q_dot_d, K, D, ...

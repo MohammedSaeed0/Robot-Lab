@@ -233,23 +233,27 @@ fprintf('  T2a (with grav. comp.) plot saved.\n');
 %% =====================================================================
 fprintf('\nSimulating T2b: Stiffness + Friction (no gravity comp.)...\n');
 
-figure('Position', [100 100 1000 600]);
+tspan2b = [0 10];
+x0_T2b  = [0; 0; 0; 0];
 K_vals_2b = [25, 50, 100, 200];
 colors_2b = lines(length(K_vals_2b));
+styles_2b = {'-', '--', ':', '-.'};
+
+figure('Position', [100 100 1000 600]);
 
 subplot(2,1,1);
 for j = 1:length(K_vals_2b)
     K_val = K_vals_2b(j);
     [t2b, y2b] = ode45(@(t,x) robot_ode(t, x, m1, m2, l1, l2, lc1, lc2, ...
         I1zz, I2zz, g, d_fric, 0, q_d, [0;0], K_val, 0, 0, 0, 0, 0), ...
-        tspan2, x0_T2, odeset('MaxStep', 0.001));
-    plot(t2b, y2b(:,1), '-', 'Color', colors_2b(j,:), 'LineWidth', 1.2); hold on;
+        tspan2b, x0_T2b, odeset('MaxStep', 0.001));
+    plot(t2b, y2b(:,1), styles_2b{j}, 'Color', colors_2b(j,:), 'LineWidth', 1.2); hold on;
     fprintf('  K=%d: final q1=%.4f (err=%.4f), q2=%.4f (err=%.4f)\n', ...
         K_val, y2b(end,1), abs(q1_d-y2b(end,1)), y2b(end,2), abs(q2_d-y2b(end,2)));
 end
-yline(q1_d, 'k:', 'LineWidth', 1.0);
+plot([tspan2b(1) tspan2b(end)], [q1_d q1_d], 'k-', 'LineWidth', 1.8);
 ylabel('$q_1$ (rad)', 'Interpreter', 'latex');
-title(sprintf('T2b: $F = K \\Delta q$, friction $= %.1f$, no gravity comp.', d_fric), 'Interpreter', 'latex');
+title(sprintf('Task 2b: $F = K \\Delta q$, friction $= %.1f$, no gravity comp.', d_fric), 'Interpreter', 'latex');
 leg = arrayfun(@(v) sprintf('$K = %d$', v), K_vals_2b, 'UniformOutput', false);
 leg{end+1} = '$q_{1,d}$';
 legend(leg, 'Location', 'best', 'Interpreter', 'latex');
@@ -260,16 +264,17 @@ for j = 1:length(K_vals_2b)
     K_val = K_vals_2b(j);
     [t2b, y2b] = ode45(@(t,x) robot_ode(t, x, m1, m2, l1, l2, lc1, lc2, ...
         I1zz, I2zz, g, d_fric, 0, q_d, [0;0], K_val, 0, 0, 0, 0, 0), ...
-        tspan2, x0_T2, odeset('MaxStep', 0.001));
-    plot(t2b, y2b(:,2), '-', 'Color', colors_2b(j,:), 'LineWidth', 1.2); hold on;
+        tspan2b, x0_T2b, odeset('MaxStep', 0.001));
+    plot(t2b, y2b(:,2), styles_2b{j}, 'Color', colors_2b(j,:), 'LineWidth', 1.2); hold on;
 end
-yline(q2_d, 'k:', 'LineWidth', 1.0);
+plot([tspan2b(1) tspan2b(end)], [q2_d q2_d], 'k-', 'LineWidth', 1.8);
 ylabel('$q_2$ (rad)', 'Interpreter', 'latex');
 xlabel('Time (s)', 'Interpreter', 'latex');
 leg2 = arrayfun(@(v) sprintf('$K = %d$', v), K_vals_2b, 'UniformOutput', false);
 leg2{end+1} = '$q_{2,d}$';
 legend(leg2, 'Location', 'best', 'Interpreter', 'latex');
 grid on;
+
 print('-dpng', '-r150', fullfile(fig_dir, 'T2b_friction_no_grav.png'));
 fprintf('  T2b plot saved.\n');
 
@@ -278,6 +283,7 @@ fprintf('  T2b plot saved.\n');
 %% =====================================================================
 fprintf('\nSimulating T2c: Impedance Control (friction + gravity comp.)...\n');
 
+tspan2c = [0 10];
 figure('Position', [100 100 1000 600]);
 colors_2c = lines(length(D_values_T2c));
 
@@ -286,14 +292,15 @@ for j = 1:length(D_values_T2c)
     D_val = D_values_T2c(j);
     [t2c, y2c] = ode45(@(t,x) robot_ode(t, x, m1, m2, l1, l2, lc1, lc2, ...
         I1zz, I2zz, g, d_fric, 1, q_d, [0;0], K_T2c, D_val, 0, 0, 0, 0), ...
-        tspan2, x0_T2, odeset('MaxStep', 0.001));
+        tspan2c, x0_T2, odeset('MaxStep', 0.001));
     plot(t2c, y2c(:,1), '-', 'Color', colors_2c(j,:), 'LineWidth', 1.2); hold on;
     fprintf('  D=%d: final q1=%.4f (err=%.6f), q2=%.4f (err=%.6f)\n', ...
         D_val, y2c(end,1), abs(q1_d-y2c(end,1)), y2c(end,2), abs(q2_d-y2c(end,2)));
 end
-yline(q1_d, 'k:', 'LineWidth', 1.0);
+yline(q1_d, '--', 'LineWidth', 1.0);
 ylabel('$q_1$ (rad)', 'Interpreter', 'latex');
-title(sprintf('T2c: $F = K \\Delta q + D \\Delta \\dot{q}$, $K=%d$, friction $=%.1f$, gravity comp. ON', K_T2c, d_fric), 'Interpreter', 'latex');
+title(sprintf(['Task 2c: $F = K \\Delta q + D \\Delta \\dot{q}$,' ...
+    ' $K=%d$, $d_{fric}$ $= 0.5$ Nm$\\cdot$s/rad, gravity compensation ON'], K_T2c), 'Interpreter', 'latex');
 leg = arrayfun(@(v) sprintf('$D = %d$', v), D_values_T2c, 'UniformOutput', false);
 leg{end+1} = '$q_{1,d}$';
 legend(leg, 'Location', 'best', 'Interpreter', 'latex');
@@ -304,10 +311,10 @@ for j = 1:length(D_values_T2c)
     D_val = D_values_T2c(j);
     [t2c, y2c] = ode45(@(t,x) robot_ode(t, x, m1, m2, l1, l2, lc1, lc2, ...
         I1zz, I2zz, g, d_fric, 1, q_d, [0;0], K_T2c, D_val, 0, 0, 0, 0), ...
-        tspan2, x0_T2, odeset('MaxStep', 0.001));
+        tspan2c, x0_T2, odeset('MaxStep', 0.001));
     plot(t2c, y2c(:,2), '-', 'Color', colors_2c(j,:), 'LineWidth', 1.2); hold on;
 end
-yline(q2_d, 'k:', 'LineWidth', 1.0);
+yline(q2_d, '--', 'LineWidth', 1.0);
 ylabel('$q_2$ (rad)', 'Interpreter', 'latex');
 xlabel('Time (s)', 'Interpreter', 'latex');
 leg2 = arrayfun(@(v) sprintf('$D = %d$', v), D_values_T2c, 'UniformOutput', false);
@@ -324,21 +331,22 @@ fprintf('\nGenerating T2 comparison plot...\n');
 
 K_comp = 50;
 D_comp = 10;
+tspan2d = [0 10];
 
 % System a: K only, no friction, no grav comp
 [ta, ya] = ode45(@(t,x) robot_ode(t, x, m1, m2, l1, l2, lc1, lc2, ...
     I1zz, I2zz, g, 0, 0, q_d, [0;0], K_comp, 0, 0, 0, 0, 0), ...
-    tspan2, x0_T2, odeset('MaxStep', 0.001));
+    tspan2d, x0_T2, odeset('MaxStep', 0.001));
 
 % System b: K, friction, no grav comp
 [tb, yb] = ode45(@(t,x) robot_ode(t, x, m1, m2, l1, l2, lc1, lc2, ...
     I1zz, I2zz, g, d_fric, 0, q_d, [0;0], K_comp, 0, 0, 0, 0, 0), ...
-    tspan2, x0_T2, odeset('MaxStep', 0.001));
+    tspan2d, x0_T2, odeset('MaxStep', 0.001));
 
 % System c: K+D, friction, grav comp
 [tc, yc] = ode45(@(t,x) robot_ode(t, x, m1, m2, l1, l2, lc1, lc2, ...
     I1zz, I2zz, g, d_fric, 1, q_d, [0;0], K_comp, D_comp, 0, 0, 0, 0), ...
-    tspan2, x0_T2, odeset('MaxStep', 0.001));
+    tspan2d, x0_T2, odeset('MaxStep', 0.001));
 
 figure('Position', [100 100 1000 600]);
 subplot(2,1,1);
@@ -347,10 +355,15 @@ plot(tb, yb(:,1), 'r-', 'LineWidth', 1.2);
 plot(tc, yc(:,1), 'g-', 'LineWidth', 1.5);
 yline(q1_d, 'k:', 'LineWidth', 1.0);
 ylabel('$q_1$ (rad)', 'Interpreter', 'latex');
-title(sprintf('T2 Comparison: $K=%d$, $D=%d$ (for system c)', K_comp, D_comp), 'Interpreter', 'latex');
+title(sprintf(['Task 2 Comparison: ', ...
+    '$K=%d\\,\\mathrm{Nm}$, ', ...
+    '$D=%d\\,\\mathrm{Nm}\\cdot\\mathrm{s}/\\mathrm{rad}$ ', ...
+    '(for system c)'], ...
+    K_comp, D_comp), ...
+    'Interpreter', 'latex');
 legend('(a) $K$ only, no fric., no grav.', '(b) $K$, friction, no grav.', ...
        '(c) $K$+$D$, friction, grav. comp.', '$q_{1,d}$', ...
-       'Location', 'best', 'Interpreter', 'latex');
+       'Location', 'northeast', 'Interpreter', 'latex');
 grid on;
 
 subplot(2,1,2);

@@ -129,7 +129,7 @@ fprintf('T2b: K = %d, friction ON, gravity comp OFF\n', K_T2b);
 % T2c: Impedance control F = K*Delta_q + D*Delta_q_dot (friction + gravity comp)
 K_T2c = 50;   % stiffness [Nm/rad]
 D_T2c = 10;   % damping [Nm*s/rad]
-D_values_T2c = [1, 5, 10, 20];
+D_values_T2c = [1, 5, 10, 20, 30];
 fprintf('T2c: K = %d, D values = %s\n', K_T2c, mat2str(D_values_T2c));
 fprintf('T2c: friction ON, gravity comp ON\n');
 

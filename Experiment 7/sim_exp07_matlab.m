@@ -68,79 +68,163 @@ fprintf('  Final q1=%.4f, q2=%.4f rad\n', y1b(end,1), y1b(end,2));
 %% =====================================================================
 fprintf('\nSimulating T2a: Stiffness Control (no friction)...\n');
 
-tspan2 = [0 10];
+tspan2 = [0 6];
 x0_T2 = [0; 0; 0; 0];
 
-% Without gravity compensation
-figure('Position', [100 100 1000 600]);
-colors = lines(length(K_values_T2a));
-subplot(2,1,1);
-for j = 1:length(K_values_T2a)
-    K_val = K_values_T2a(j);
+K_low  = K_values_T2a(K_values_T2a <= 50);
+K_high = K_values_T2a(K_values_T2a > 50);
+styles_low  = {'-', '--', ':'};
+styles_high = {'-', '--'};
+colors_low  = lines(length(K_low));
+colors_high = lines(length(K_high));
+
+% --- Figure: No gravity compensation ---
+figure('Position', [100 100 1200 800]);
+
+% Low K, q1
+subplot(2,2,1);
+for j = 1:length(K_low)
+    K_val = K_low(j);
     [t2a, y2a] = ode45(@(t,x) robot_ode(t, x, m1, m2, l1, l2, lc1, lc2, ...
         I1zz, I2zz, g, 0, 0, q_d, [0;0], K_val, 0, 0, 0, 0, 0), ...
         tspan2, x0_T2, odeset('MaxStep', 0.001));
-    plot(t2a, y2a(:,1), '-', 'Color', colors(j,:), 'LineWidth', 1.2); hold on;
+    plot(t2a, y2a(:,1), styles_low{j}, 'Color', colors_low(j,:), 'LineWidth', 1.2); hold on;
 end
-yline(q1_d, 'k:', 'LineWidth', 1.0);
+plot([tspan2(1) tspan2(end)], [q1_d q1_d], 'k-', 'LineWidth', 1.8);
 ylabel('$q_1$ (rad)', 'Interpreter', 'latex');
-title('T2a: Stiffness Control $F = K \Delta q$ (no friction, no gravity comp.)', 'Interpreter', 'latex');
-leg = arrayfun(@(v) sprintf('$K = %d$', v), K_values_T2a, 'UniformOutput', false);
+title('Low $K \in \{10, 25, 50\}$', 'Interpreter', 'latex');
+leg = arrayfun(@(v) sprintf('$K = %d$', v), K_low, 'UniformOutput', false);
 leg{end+1} = '$q_{1,d}$';
 legend(leg, 'Location', 'best', 'Interpreter', 'latex');
 grid on;
 
-subplot(2,1,2);
-for j = 1:length(K_values_T2a)
-    K_val = K_values_T2a(j);
+% High K, q1
+subplot(2,2,2);
+for j = 1:length(K_high)
+    K_val = K_high(j);
     [t2a, y2a] = ode45(@(t,x) robot_ode(t, x, m1, m2, l1, l2, lc1, lc2, ...
         I1zz, I2zz, g, 0, 0, q_d, [0;0], K_val, 0, 0, 0, 0, 0), ...
         tspan2, x0_T2, odeset('MaxStep', 0.001));
-    plot(t2a, y2a(:,2), '-', 'Color', colors(j,:), 'LineWidth', 1.2); hold on;
+    plot(t2a, y2a(:,1), styles_high{j}, 'Color', colors_high(j,:), 'LineWidth', 1.2); hold on;
 end
-yline(q2_d, 'k:', 'LineWidth', 1.0);
+plot([tspan2(1) tspan2(end)], [q1_d q1_d], 'k-', 'LineWidth', 1.8);
+ylabel('$q_1$ (rad)', 'Interpreter', 'latex');
+title('High $K \in \{100, 200\}$', 'Interpreter', 'latex');
+leg = arrayfun(@(v) sprintf('$K = %d$', v), K_high, 'UniformOutput', false);
+leg{end+1} = '$q_{1,d}$';
+legend(leg, 'Location', 'best', 'Interpreter', 'latex');
+grid on;
+
+% Low K, q2
+subplot(2,2,3);
+for j = 1:length(K_low)
+    K_val = K_low(j);
+    [t2a, y2a] = ode45(@(t,x) robot_ode(t, x, m1, m2, l1, l2, lc1, lc2, ...
+        I1zz, I2zz, g, 0, 0, q_d, [0;0], K_val, 0, 0, 0, 0, 0), ...
+        tspan2, x0_T2, odeset('MaxStep', 0.001));
+    plot(t2a, y2a(:,2), styles_low{j}, 'Color', colors_low(j,:), 'LineWidth', 1.2); hold on;
+end
+plot([tspan2(1) tspan2(end)], [q2_d q2_d], 'k-', 'LineWidth', 1.8);
 ylabel('$q_2$ (rad)', 'Interpreter', 'latex');
 xlabel('Time (s)', 'Interpreter', 'latex');
-leg2 = arrayfun(@(v) sprintf('$K = %d$', v), K_values_T2a, 'UniformOutput', false);
+leg2 = arrayfun(@(v) sprintf('$K = %d$', v), K_low, 'UniformOutput', false);
 leg2{end+1} = '$q_{2,d}$';
 legend(leg2, 'Location', 'best', 'Interpreter', 'latex');
 grid on;
+
+% High K, q2
+subplot(2,2,4);
+for j = 1:length(K_high)
+    K_val = K_high(j);
+    [t2a, y2a] = ode45(@(t,x) robot_ode(t, x, m1, m2, l1, l2, lc1, lc2, ...
+        I1zz, I2zz, g, 0, 0, q_d, [0;0], K_val, 0, 0, 0, 0, 0), ...
+        tspan2, x0_T2, odeset('MaxStep', 0.001));
+    plot(t2a, y2a(:,2), styles_high{j}, 'Color', colors_high(j,:), 'LineWidth', 1.2); hold on;
+end
+plot([tspan2(1) tspan2(end)], [q2_d q2_d], 'k-', 'LineWidth', 1.8);
+ylabel('$q_2$ (rad)', 'Interpreter', 'latex');
+xlabel('Time (s)', 'Interpreter', 'latex');
+leg2 = arrayfun(@(v) sprintf('$K = %d$', v), K_high, 'UniformOutput', false);
+leg2{end+1} = '$q_{2,d}$';
+legend(leg2, 'Location', 'best', 'Interpreter', 'latex');
+grid on;
+
+sgtitle('Task 2a: $F = K \Delta q$ (no friction, no gravity comp.)', 'Interpreter', 'latex');
 print('-dpng', '-r150', fullfile(fig_dir, 'T2a_stiffness_no_grav.png'));
 fprintf('  T2a (no grav. comp.) plot saved.\n');
 
-% With gravity compensation
-figure('Position', [100 100 1000 600]);
-subplot(2,1,1);
-for j = 1:length(K_values_T2a)
-    K_val = K_values_T2a(j);
+% --- Figure: With gravity compensation ---
+figure('Position', [100 100 1200 800]);
+
+% Low K, q1
+subplot(2,2,1);
+for j = 1:length(K_low)
+    K_val = K_low(j);
     [t2a, y2a] = ode45(@(t,x) robot_ode(t, x, m1, m2, l1, l2, lc1, lc2, ...
         I1zz, I2zz, g, 0, 1, q_d, [0;0], K_val, 0, 0, 0, 0, 0), ...
         tspan2, x0_T2, odeset('MaxStep', 0.001));
-    plot(t2a, y2a(:,1), '-', 'Color', colors(j,:), 'LineWidth', 1.2); hold on;
+    plot(t2a, y2a(:,1), styles_low{j}, 'Color', colors_low(j,:), 'LineWidth', 1.2); hold on;
 end
-yline(q1_d, 'k:', 'LineWidth', 1.0);
+plot([tspan2(1) tspan2(end)], [q1_d q1_d], 'k-', 'LineWidth', 1.8);
 ylabel('$q_1$ (rad)', 'Interpreter', 'latex');
-title('T2a: Stiffness Control $F = K \Delta q$ (no friction, WITH gravity comp.)', 'Interpreter', 'latex');
-leg = arrayfun(@(v) sprintf('$K = %d$', v), K_values_T2a, 'UniformOutput', false);
+title('Low $K \in \{10, 25, 50\}$', 'Interpreter', 'latex');
+leg = arrayfun(@(v) sprintf('$K = %d$', v), K_low, 'UniformOutput', false);
 leg{end+1} = '$q_{1,d}$';
 legend(leg, 'Location', 'best', 'Interpreter', 'latex');
 grid on;
 
-subplot(2,1,2);
-for j = 1:length(K_values_T2a)
-    K_val = K_values_T2a(j);
+% High K, q1
+subplot(2,2,2);
+for j = 1:length(K_high)
+    K_val = K_high(j);
     [t2a, y2a] = ode45(@(t,x) robot_ode(t, x, m1, m2, l1, l2, lc1, lc2, ...
         I1zz, I2zz, g, 0, 1, q_d, [0;0], K_val, 0, 0, 0, 0, 0), ...
         tspan2, x0_T2, odeset('MaxStep', 0.001));
-    plot(t2a, y2a(:,2), '-', 'Color', colors(j,:), 'LineWidth', 1.2); hold on;
+    plot(t2a, y2a(:,1), styles_high{j}, 'Color', colors_high(j,:), 'LineWidth', 1.2); hold on;
 end
-yline(q2_d, 'k:', 'LineWidth', 1.0);
+plot([tspan2(1) tspan2(end)], [q1_d q1_d], 'k-', 'LineWidth', 1.8);
+ylabel('$q_1$ (rad)', 'Interpreter', 'latex');
+title('High $K \in \{100, 200\}$', 'Interpreter', 'latex');
+leg = arrayfun(@(v) sprintf('$K = %d$', v), K_high, 'UniformOutput', false);
+leg{end+1} = '$q_{1,d}$';
+legend(leg, 'Location', 'best', 'Interpreter', 'latex');
+grid on;
+
+% Low K, q2
+subplot(2,2,3);
+for j = 1:length(K_low)
+    K_val = K_low(j);
+    [t2a, y2a] = ode45(@(t,x) robot_ode(t, x, m1, m2, l1, l2, lc1, lc2, ...
+        I1zz, I2zz, g, 0, 1, q_d, [0;0], K_val, 0, 0, 0, 0, 0), ...
+        tspan2, x0_T2, odeset('MaxStep', 0.001));
+    plot(t2a, y2a(:,2), styles_low{j}, 'Color', colors_low(j,:), 'LineWidth', 1.2); hold on;
+end
+plot([tspan2(1) tspan2(end)], [q2_d q2_d], 'k-', 'LineWidth', 1.8);
 ylabel('$q_2$ (rad)', 'Interpreter', 'latex');
 xlabel('Time (s)', 'Interpreter', 'latex');
-leg2 = arrayfun(@(v) sprintf('$K = %d$', v), K_values_T2a, 'UniformOutput', false);
+leg2 = arrayfun(@(v) sprintf('$K = %d$', v), K_low, 'UniformOutput', false);
 leg2{end+1} = '$q_{2,d}$';
 legend(leg2, 'Location', 'best', 'Interpreter', 'latex');
 grid on;
+
+% High K, q2
+subplot(2,2,4);
+for j = 1:length(K_high)
+    K_val = K_high(j);
+    [t2a, y2a] = ode45(@(t,x) robot_ode(t, x, m1, m2, l1, l2, lc1, lc2, ...
+        I1zz, I2zz, g, 0, 1, q_d, [0;0], K_val, 0, 0, 0, 0, 0), ...
+        tspan2, x0_T2, odeset('MaxStep', 0.001));
+    plot(t2a, y2a(:,2), styles_high{j}, 'Color', colors_high(j,:), 'LineWidth', 1.2); hold on;
+end
+plot([tspan2(1) tspan2(end)], [q2_d q2_d], 'k-', 'LineWidth', 1.8);
+ylabel('$q_2$ (rad)', 'Interpreter', 'latex');
+xlabel('Time (s)', 'Interpreter', 'latex');
+leg2 = arrayfun(@(v) sprintf('$K = %d$', v), K_high, 'UniformOutput', false);
+leg2{end+1} = '$q_{2,d}$';
+legend(leg2, 'Location', 'best', 'Interpreter', 'latex');
+grid on;
+
+sgtitle('Task 2a: $F = K \Delta q$ (no friction, WITH gravity comp.)', 'Interpreter', 'latex');
 print('-dpng', '-r150', fullfile(fig_dir, 'T2a_stiffness_with_grav.png'));
 fprintf('  T2a (with grav. comp.) plot saved.\n');
 

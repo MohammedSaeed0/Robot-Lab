@@ -63,3 +63,11 @@ dx_t3   = 20;
 dy_t3   = 20;
 dphi_t3 = 10;
 gains_t3 = [kx_t3; ky_t3; kphi_t3; dx_t3; dy_t3; dphi_t3];
+
+% kx_t3   = 200;
+% ky_t3   = 200;
+% kphi_t3 = 0;
+% dx_t3   = 30;
+% dy_t3   = 30;
+% dphi_t3 = 0;
+% gains_t3 = [kx_t3; ky_t3; kphi_t3; dx_t3; dy_t3; dphi_t3];

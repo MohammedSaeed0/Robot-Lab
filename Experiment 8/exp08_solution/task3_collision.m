@@ -88,7 +88,7 @@ for nc = 1:2
 
     %% Method 1: Inverse dynamics collision detection (eq 2.8)
     %  tau_ext_hat = tau_m - Jl*ddphi - m*g*l*sin(phi) - dv*dphi
-    tau_ext_inv = tau_m_val - J_l*ddphi_dd - m*g_acc*l*sin(phi_meas) - dv*dphi_dd;
+    tau_ext_inv = -1*(tau_m_val - J_l*ddphi_dd - m*g_acc*l*sin(phi_meas) - dv*dphi_dd);
 
     %% Method 2: Velocity observer (section 2.5.4)
     %  Observer states: dphi_hat (estimated velocity), r_hat (estimated ext torque)
@@ -152,7 +152,7 @@ for nc = 1:2
     title('Joint Angle (Measured)');
     grid on;
 
-    saveas(fig, sprintf('t3_%s.png', lower(strrep(noise_labels{nc},' ','_'))));
+    saveas(fig, sprintf('figures/t3_%s.png', lower(strrep(noise_labels{nc},' ','_'))));
     fprintf('done\n');
 end
 
@@ -198,4 +198,4 @@ title('External Torque Estimate: Effect of K_O');
 legend('K_O=0.01', 'K_O=0.05', 'K_O=0.2', 'True', 'Location', 'best');
 grid on; ylim([-0.5 2]);
 
-saveas(fig_ko, 't3_ko_comparison.png');
+saveas(fig_ko, 'figures/t3_ko_comparison.png');

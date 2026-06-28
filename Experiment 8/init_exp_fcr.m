@@ -57,3 +57,8 @@ I_t2 = 2;
 D_t2 = 0.1;
 N_t2 = 50;
 
+%% Task 3
+tau_m_t3 = 1;
+tau_ext_t3 = 1;
+tau_ext_time_t3 = 5;
+var_t3 = 10^(-8);

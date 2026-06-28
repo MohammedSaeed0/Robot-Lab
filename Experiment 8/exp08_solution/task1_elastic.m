@@ -41,6 +41,12 @@ K_dc = km / R_a;
 % Spring constants to test
 c_values = [1000, 0.5, 0.1];
 
+% For plotting
+all_phl1_full = zeros(N, 3);
+all_phl2_full = zeros(N, 3);
+all_phl1_simp = zeros(N, 3);
+all_phl2_simp = zeros(N, 3);
+
 for c_idx = 1:length(c_values)
     c_spring = c_values(c_idx);
     fprintf('  c = %.1f N/m ... ', c_spring);
@@ -66,6 +72,7 @@ for c_idx = 1:length(c_values)
     % x = [phm1 dphm1 phm2 dphm2 phl1 dphl1 phl2 dphl2]
     tau_input = K_dc * u;
     x_simple = zeros(N, 8);
+    
 
     for k = 1:N-1
         xk = x_simple(k,:);
@@ -83,6 +90,10 @@ for c_idx = 1:length(c_values)
     %% Extract link angles
     phl1_full = x_full(:,7);  phl2_full = x_full(:,9);
     phl1_simp = x_simple(:,5); phl2_simp = x_simple(:,7);
+    all_phl1_full(:,c_idx) = phl1_full;
+    all_phl2_full(:,c_idx) = phl2_full;
+    all_phl1_simp(:,c_idx) = phl1_simp;
+    all_phl2_simp(:,c_idx) = phl2_simp;
 
     %% Measured spring torques
     tau_s1 = c_spring*(x_full(:,3) - x_full(:,7));
@@ -115,7 +126,33 @@ for c_idx = 1:length(c_values)
     else
         fprintf('done\n');
     end
+
 end
+
+%% Combined figure
+fig_combined = figure('Name', 'T1: Combined', 'Position', [50 100 1400 550]);
+
+for c_idx = 1:length(c_values)
+    c_spring = c_values(c_idx);
+
+    subplot(2, 3, c_idx);
+    plot(t, all_phl1_full(:,c_idx), 'b-', 'LineWidth', 1.2); hold on;
+    plot(t, all_phl1_simp(:,c_idx), 'r--', 'LineWidth', 1.2);
+    xlabel('Time [s]'); ylabel('\phi_{l,1} [rad]');
+    title(sprintf('Joint 1 Link Angle  (c = %.1f N/m)', c_spring));
+    legend('With Electrical Circuit', 'Without Electrical Circuit', 'Location', 'best');
+    grid on;
+
+    subplot(2, 3, c_idx+3);
+    plot(t, all_phl2_full(:,c_idx), 'b-', 'LineWidth', 1.2); hold on;
+    plot(t, all_phl2_simp(:,c_idx), 'r--', 'LineWidth', 1.2);
+    xlabel('Time [s]'); ylabel('\phi_{l,2} [rad]');
+    title(sprintf('Joint 2 Link Angle  (c = %.1f N/m)', c_spring));
+    legend('With Electrical Circuit', 'Without Electrical Circuit', 'Location', 'best');
+    grid on;
+end
+
+saveas(fig_combined, 'figures/t1_combined.png');
 
 %% ===== Local functions =====
 

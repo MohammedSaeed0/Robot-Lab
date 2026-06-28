@@ -108,7 +108,7 @@ for c_idx = 1:length(c_values)
     legend('With Electrical Circuit', 'Without Electrical Circuit', 'Location', 'best');
     grid on;
 
-    saveas(fig, sprintf('t1_c%g.png', c_spring));
+    saveas(fig, sprintf('figures/t1_c%g.png', c_spring));
 
     if c_spring == 1000
         fprintf('link angles at t=20: [%.3f, %.3f]\n', phl1_full(end), phl2_full(end));

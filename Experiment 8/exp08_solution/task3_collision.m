@@ -105,10 +105,10 @@ for nc = 1:2
 
     for k = 1:N-1
         % Observer residual (estimated external torque)
-        r_hat(k) = K_O*(dphi_hat(k) - dphi_dd(k));
+        r_hat(k) = K_O*(dphi_dd(k) - dphi_hat(k));
 
         % Observer model: estimated acceleration
-        ddphi_hat = (tau_m_val - m*g_acc*l*sin(phi_meas(k)) - dv*dphi_hat(k) - r_hat(k))/J_l;
+        ddphi_hat = (tau_m_val - m*g_acc*l*sin(phi_meas(k)) - dv*dphi_hat(k) + r_hat(k))/J_l;
 
         % Integrate estimated velocity
         dphi_hat(k+1) = dphi_hat(k) + dt*ddphi_hat;

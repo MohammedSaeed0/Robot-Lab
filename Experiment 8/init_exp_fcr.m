@@ -40,3 +40,9 @@ km  = 0.2;
 
 % Elastic coupling coefficient
 c_m = 1000;
+
+%% Task 1
+i_init_t1a = 0;
+phi_m_init_t1a = 0;
+phi_m_dot_init_t1a = 0;
+V_inp_t1a = [6;1];

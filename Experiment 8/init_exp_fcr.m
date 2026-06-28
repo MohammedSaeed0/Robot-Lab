@@ -46,3 +46,14 @@ i_init_t1a = 0;
 phi_m_init_t1a = 0;
 phi_m_dot_init_t1a = 0;
 V_inp_t1a = [6;1];
+
+%% Task 2
+q_l_des_t2 = 0;
+F_des_t2 = 0.5;
+q_A_init_t2 = 0;
+a_mech_t2 = 0.5;
+P_t2 = 5; 
+I_t2 = 2;
+D_t2 = 0.1;
+N_t2 = 50;
+

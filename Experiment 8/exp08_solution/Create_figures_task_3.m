@@ -15,7 +15,7 @@ q_l_meas        = out_no_noise.q_l_meas;
 %% Plot - No Noise
 fig = figure('Name', 'T3: No Noise', 'Position', [50 50 650 750]);
 
-subplot(3,1,1);
+subplot(2,1,1);
 plot(t, q_l_dot,       'b-',  'LineWidth', 1.5); hold on;
 plot(t, dis_q_l_dot,   '--',  'LineWidth', 1.2, 'Color', [0.929 0.694 0.125]);
 plot(t, q_l_dot_est_VO,'r-',  'LineWidth', 1.2);
@@ -23,10 +23,11 @@ xlabel('$t$ [s]', 'Interpreter', 'latex');
 ylabel('$\dot{\phi}$ [rad/s]', 'Interpreter', 'latex');
 title('Estimated Velocity -- No Noise', 'Interpreter', 'latex');
 legend({'True', 'Discrete Derivative', 'Velocity Observer'}, ...
-       'Interpreter', 'latex', 'Location', 'best');
+'Interpreter', 'latex', 'Location', 'best');
 grid on;
+ylim([min(q_l_dot_est_VO)-0.5 max(q_l_dot)+0.5]);
 
-subplot(3,1,2);
+subplot(2,1,2);
 plot(t, tau_ext_true,  'k--', 'LineWidth', 1.5); hold on;
 plot(t, tau_ext_est_ID,'b-',  'LineWidth', 0.5);
 plot(t, tau_ext_est_VO,'r-',  'LineWidth', 1.2);
@@ -37,12 +38,6 @@ legend({'True $\tau_{\mathrm{ext}}$', 'Inverse Dynamics', 'Velocity Observer'}, 
        'Interpreter', 'latex', 'Location', 'best');
 grid on;
 
-subplot(3,1,3);
-plot(t, q_l_meas, 'b-', 'LineWidth', 1);
-xlabel('$t$ [s]', 'Interpreter', 'latex');
-ylabel('$\phi$ [rad]', 'Interpreter', 'latex');
-title('Joint Angle (Measured)', 'Interpreter', 'latex');
-grid on;
 
 saveas(fig, 'figures/t3_no_noise.png');
 
@@ -60,7 +55,7 @@ q_l_meas_n        = out_noise.q_l_meas;
 %% Plot - With Noise
 fig_n = figure('Name', 'T3: With Noise', 'Position', [50 50 650 750]);
 
-subplot(3,1,1);
+subplot(2,1,1);
 plot(t_n, q_l_dot_n,        'b-',  'LineWidth', 1.5); hold on;
 plot(t_n, dis_q_l_dot_n,    '--',  'LineWidth', 1.2, 'Color', [0.929 0.694 0.125]);
 plot(t_n, q_l_dot_est_VO_n, 'r-',  'LineWidth', 1.2);
@@ -70,9 +65,9 @@ title('Estimated Velocity -- With Noise', 'Interpreter', 'latex');
 legend({'True', 'Discrete Derivative', 'Velocity Observer'}, ...
        'Interpreter', 'latex', 'Location', 'best');
 grid on;
-ylim([min(q_l_dot_n)-2 max(q_l_dot_n)+2]);
+ylim([min(q_l_dot_est_VO_n)-2 max(q_l_dot_n)+2]);
 
-subplot(3,1,2);
+subplot(2,1,2);
 plot(t_n, tau_ext_est_ID_n, 'b-',  'LineWidth', 0.5); hold on;
 plot(t_n, tau_ext_est_VO_n, 'r-',  'LineWidth', 1.2);
 plot(t_n, tau_ext_true_n,   'k--', 'LineWidth', 2.0);
@@ -84,11 +79,5 @@ legend({'Inverse Dynamics', 'Velocity Observer', 'True $\tau_{\mathrm{ext}}$'}, 
 grid on;
 ylim([-2 3]);
 
-subplot(3,1,3);
-plot(t_n, q_l_meas_n, 'b-', 'LineWidth', 1);
-xlabel('$t$ [s]', 'Interpreter', 'latex');
-ylabel('$\phi$ [rad]', 'Interpreter', 'latex');
-title('Joint Angle (Measured)', 'Interpreter', 'latex');
-grid on;
 
 saveas(fig_n, 'figures/t3_noise.png');

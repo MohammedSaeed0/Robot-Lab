@@ -15,7 +15,7 @@ c_m  = 1000;
 x_E_d = 0;
 F_d   = 0.5;
 
-T_end = 10;
+T_end = 6;
 dt    = T_s;
 t     = (0:dt:T_end)';
 N     = length(t);
@@ -24,6 +24,9 @@ a_values = [0.1, 0.5];
 
 % PID gains matching Simulink
 Kp = 5; Ki = 2; Kd = 0.1; N_f = 50;
+
+% Desired torque
+tau_d = F_d * l;
 
 % Storage for combined figure
 all_phi_l = zeros(N, 2);
@@ -54,7 +57,6 @@ for a_idx = 1:length(a_values)
         rk4 = f(xk + dt*rk3);
         x(k+1,:) = (xk + dt/6*(rk1 + 2*rk2 + 2*rk3 + rk4))';
 
-        % Log
         Fk_log(k)    = c_m*(x(k,1) - x(k,3)) / l;
         tau_m_log(k) = compute_tau(x(k,:)', F_d, x_E_d, a_mech, Kp, Ki, Kd, N_f, ...
                                     c_m, m, l, g_acc);
@@ -76,31 +78,42 @@ for a_idx = 1:length(a_values)
     subplot(4,1,1);
     plot(t, x(:,3), 'b-', 'LineWidth', 1.2); hold on;
     plot(t, x(:,5), 'r--', 'LineWidth', 1);
-    xlabel('Time [s]'); ylabel('[rad]');
-    title(sprintf('Link Angle & Reference  (a_{mech}=%.1f)', a_mech));
-    legend('\phi_l', '\phi_{ref}', 'Location', 'best');
+    xlabel('$t$ [s]', 'Interpreter', 'latex');
+    ylabel('$\phi_{l}$[rad]', 'Interpreter', 'latex');
+    title(['Link Angle \& Reference $(a_{\mathrm{mech}}=' sprintf('%.1f', a_mech) ...
+       '\,\mathrm{rad/(N{\cdot}s)})$'], 'Interpreter', 'latex');
+    legend({'$\phi_l$', '$\phi_{l,\mathrm{ref}}$'}, ...
+           'Interpreter', 'latex', 'Location', 'best');
     grid on;
 
     subplot(4,1,2);
     plot(t, Fk_log, 'b-', 'LineWidth', 1.2); hold on;
     yline(F_d, 'k--', 'LineWidth', 1);
-    xlabel('Time [s]'); ylabel('F_k [N]');
-    title('Contact Force');
-    legend('F_k', 'F_d = 0.5 N', 'Location', 'best');
+    xlabel('$t$ [s]', 'Interpreter', 'latex');
+    ylabel('$F_k$ [N]', 'Interpreter', 'latex');
+    title('Contact Force', 'Interpreter', 'latex');
+    legend({'$F_k$', '$F_d = 0.5$ N'}, ...
+           'Interpreter', 'latex', 'Location', 'best');
     grid on;
 
     subplot(4,1,3);
-    plot(t, tau_m_log, 'b-', 'LineWidth', 1.2);
-    xlabel('Time [s]'); ylabel('\tau_m [Nm]');
-    title('Motor Torque');
+    plot(t, tau_m_log, 'b-', 'LineWidth', 1.2); hold on;
+    yline(tau_d, '--', 'Color', [0.5 0.5 0.5], 'LineWidth', 1);
+    xlabel('$t$ [s]', 'Interpreter', 'latex');
+    ylabel('$\tau_m$ [Nm]', 'Interpreter', 'latex');
+    title('Motor Torque', 'Interpreter', 'latex');
+    legend({'$\tau_m$', sprintf('$\\tau_d = F_d \\cdot l = %.4f$ Nm', tau_d)}, ...
+           'Interpreter', 'latex', 'Location', 'best');
     grid on;
 
     subplot(4,1,4);
-    plot(t, x(:,1), 'b-', 'LineWidth', 1); hold on;
-    plot(t, x(:,3), 'r-', 'LineWidth', 1);
-    xlabel('Time [s]'); ylabel('[rad]');
-    title('Motor vs Link Angle');
-    legend('\phi_m', '\phi_l', 'Location', 'best');
+    plot(t, x(:,1), 'b--', 'LineWidth', 1.5); hold on;
+    plot(t, x(:,3), 'r-',  'LineWidth', 1);
+    xlabel('$t$ [s]', 'Interpreter', 'latex');
+    ylabel('$\phi_{l}$[rad]', 'Interpreter', 'latex');
+    title('Motor vs.\ Link Angle', 'Interpreter', 'latex');
+    legend({'$\phi_m$', '$\phi_l$'}, ...
+           'Interpreter', 'latex', 'Location', 'best');
     grid on;
 
     saveas(fig, sprintf('figures/t2_amech%g.png', a_mech*10));
@@ -113,18 +126,24 @@ fig_cmp = figure('Name', 'T2: Admittance Comparison', 'Position', [100 50 750 50
 subplot(2,1,1);
 plot(t, all_phi_l(:,1), 'b-', 'LineWidth', 1.2); hold on;
 plot(t, all_phi_l(:,2), 'r-', 'LineWidth', 1.2);
-xlabel('Time [s]'); ylabel('\phi_l [rad]');
-title('Link Angle Comparison');
-legend('a_{mech}=0.1', 'a_{mech}=0.5', 'Location', 'best');
+xlabel('$t$ [s]', 'Interpreter', 'latex');
+ylabel('$\phi_l$ [rad]', 'Interpreter', 'latex');
+title('Link Angle Comparison', 'Interpreter', 'latex');
+legend({'$a_{\mathrm{mech}}=0.1\,\mathrm{rad/(N{\cdot}s)}$', ...
+        '$a_{\mathrm{mech}}=0.5\,\mathrm{rad/(N{\cdot}s)}$'}, ..., 
+       'Interpreter', 'latex', 'Location', 'best');
 grid on;
 
 subplot(2,1,2);
 plot(t, all_Fk(:,1), 'b-', 'LineWidth', 1.2); hold on;
 plot(t, all_Fk(:,2), 'r-', 'LineWidth', 1.2);
 yline(F_d, 'k--', 'LineWidth', 1);
-xlabel('Time [s]'); ylabel('F_k [N]');
-title('Contact Force Comparison');
-legend('a_{mech}=0.1', 'a_{mech}=0.5', 'F_d', 'Location', 'best');
+xlabel('$t$ [s]', 'Interpreter', 'latex');
+ylabel('$F_k$ [N]', 'Interpreter', 'latex');
+title('Contact Force Comparison', 'Interpreter', 'latex');
+legend({'$a_{\mathrm{mech}}=0.1\,\mathrm{rad/(N{\cdot}s)}$', ...
+        '$a_{\mathrm{mech}}=0.5\,\mathrm{rad/(N{\cdot}s)}$', '$F_d$'}, ...
+       'Interpreter', 'latex', 'Location', 'best');
 grid on;
 
 saveas(fig_cmp, 'figures/t2_comparison.png');
@@ -139,28 +158,21 @@ function dxdt = full_system(x, F_d, x_E_d, a_mech, Kp, Ki, Kd, N_f, ...
     int_e  = x(6);
     d_filt = x(7);
 
-    % Contact force
     Fk = c_m*(phi_m - phi_l) / l;
 
-    % Admittance
     dx_EA = a_mech * (F_d - Fk);
 
-    % Position reference and error
     phi_ref = x_E_d + x_EA;
     e = phi_ref - phi_l;
 
-    % Filtered derivative
     d_filt_dot  = -N_f*d_filt + N_f*e;
     de_filtered = Kd*N_f*(e - d_filt);
 
-    % PID
     tau_PID = Kp*e + Ki*int_e + de_filtered;
 
-    % Gravity compensation
     g_comp = m*g_acc*l*sin(phi_l);
     tau_m  = tau_PID + g_comp;
 
-    % Plant dynamics
     ddphi_m = (tau_m - dv*dphi_m + c_m*(phi_l - phi_m))/J_m;
     ddphi_l = (c_m*(phi_m - phi_l) - m*g_acc*l*sin(phi_l))/J_l;
 

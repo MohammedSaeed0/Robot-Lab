@@ -81,3 +81,63 @@ ylim([-2 3]);
 
 
 saveas(fig_n, 'figures/t3_noise.png');
+
+
+%% Plot - Observer Gain Comparison (from Simulink data)
+fig_ko = figure('Name', 'T3: Observer Gain Comparison', 'Position', [100 100 700 600]);
+
+% Arrays to handle file loading and plot formatting sequentially
+mat_files = {'out_noise_KO_1.mat', 'out_noise_KO_2.mat', 'out_noise_KO_3.mat'};
+var_names = {'out_noise_KO_1', 'out_noise_KO_2', 'out_noise_KO_3'};
+K_O_labels = {'$K_O = 0.01$', '$K_O = 0.05$', '$K_O = 0.2$'};
+colors     = {'b', 'r', 'g'};
+
+for ki = 1:length(mat_files)
+    % Load current KO file dynamically
+    file_data = load(mat_files{ki});
+    
+    % Access the specific variable name dynamically from the struct
+    sim_data = file_data.(var_names{ki});
+    
+    t_curr             = sim_data.tout;
+    q_l_dot_est_curr   = sim_data.q_l_dot_est_VO;
+    tau_ext_est_curr   = sim_data.tau_ext_est_VO;
+    
+    % Subplot 1: Estimated Velocity
+    subplot(2,1,1);
+    plot(t_curr, q_l_dot_est_curr, colors{ki}, 'LineWidth', 1.2); hold on;
+    
+    % Subplot 2: External Torque Estimate
+    subplot(2,1,2);
+    plot(t_curr, tau_ext_est_curr, colors{ki}, 'LineWidth', 1.2); hold on;
+    
+    % Keep track of ground truth from the last loaded file for plotting later
+    if ki == length(mat_files)
+        t_true        = sim_data.tout;
+        q_l_dot_true  = sim_data.q_l_dot;
+        tau_ext_true  = sim_data.tau_ext_true;
+    end
+end
+
+% Finalize Subplot 1 (Velocity)
+subplot(2,1,1);
+plot(t_true, q_l_dot_true, 'k--', 'LineWidth', 1.5);
+xlabel('$t$ [s]', 'Interpreter', 'latex'); 
+ylabel('$\dot{\phi}$ [rad/s]', 'Interpreter', 'latex');
+title('Velocity Observer: Effect of $K_O$ (with noise)', 'Interpreter', 'latex');
+legend([K_O_labels, {'True'}], 'Interpreter', 'latex', 'Location', 'best');
+grid on; 
+ylim auto;
+
+% Finalize Subplot 2 (External Torque)
+subplot(2,1,2);
+plot(t_true, tau_ext_true, 'k--', 'LineWidth', 1.5);
+xlabel('$t$ [s]', 'Interpreter', 'latex'); 
+ylabel('$\hat{\tau}_{\mathrm{ext}}$ [Nm]', 'Interpreter', 'latex');
+title('External Torque Estimate: Effect of $K_O$', 'Interpreter', 'latex');
+legend([K_O_labels, {'True $\tau_{\mathrm{ext}}$'}], 'Interpreter', 'latex', 'Location', 'best');
+grid on; 
+ylim([-0.5 2]);
+
+% Save Figure
+saveas(fig_ko, 'figures/t3_ko_comparison.png');

@@ -62,5 +62,5 @@ tau_m_t3 = 1;
 tau_ext_t3 = 1;
 tau_ext_time_t3 = 5;
 var_t3 = 10^(-8);
-KO_t3 = 0.05;
+KO_t3 = 0.2;
 q_l_dot_est_init_t3 = 0;

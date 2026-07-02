@@ -22,7 +22,9 @@ function dp_hat = calc_dp_hat(q, dq, tau, r, params)
     taug_reg = planar3R_g_reg(q, params);     % gravity torque
     C_reg    = planar3R_C_reg(q, dq, params); % Coriolis matrix
     
-    % <<YOUR CODE HERE>>    
+    % <<YOUR CODE HERE>>  
+    beta = taug_reg - C_reg' * dq;
     dp_hat   = zeros(3,1);
+    dp_hat = tau - beta + r;
 end
 

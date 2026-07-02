@@ -38,7 +38,7 @@ params.sample_time = 1e-3; % length of one time step in the simulation
 params.total_time  = 5.0; % total simulation time
 
 %% Chosse the exercise ****************************************************
-EXERCISE = 1;
+EXERCISE = 2;
 
 %% Setting up exercises ***************************************************
 %
@@ -61,6 +61,8 @@ switch EXERCISE
     case 2
         params.controller   = 0;
         params.flag_obs     = true;
+        % Value of 1 for torque pulse at 3 seconds and value of 2 for
+        % torque wave for t < 2 seconds
         params.flag_tau_ext = 1;
     case 3
         params.controller   = 1;
@@ -76,14 +78,18 @@ switch EXERCISE
         params.flag_tau_ext = 0;
 end
 
-%% Change this part for excercises II, II, and IV
-params.flag_reg = false; 
+%% Change this part for exercises II, II, and IV
+% params.flag_reg = false; % - For exercise 1 where still did not do parameter identification
+params.flag_reg = true;
+
 % Uncomment the following line and fill it with the calculated base
 % parameters
-% params.beta_b = [ ]';
+S = load("beta_b.mat");
+beta_b = S.beta_b;
+params.beta_b = beta_b; 
+
 
 %% Plot robot
-
 RUN_THIS = 0;
 if RUN_THIS == 1
     figure;

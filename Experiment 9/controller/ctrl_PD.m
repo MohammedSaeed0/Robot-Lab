@@ -28,8 +28,8 @@ function tau = ctrl_PD(t, q, q_d, dq)
 
     % My code starts here 
     % Define important parameters
-    Kp = diag([80, 60, 30]);   % tune per-joint
-    Kd = diag([8, 6, 3]);
+    Kp = diag([180, 60, 30]);   % tune per-joint
+    Kd = diag([18, 6, 3]);
 
     dq_d = zeros(3,1);
     err     = q_d - q;

@@ -25,5 +25,18 @@ function tau = ctrl_PD(t, q, q_d, dq)
     % calculate a torque
     % <<YOUR CODE HERE>>
     tau = zeros(3,1);
+
+    % My code starts here 
+    % Define important parameters
+    Kp = diag([80, 60, 30]);   % tune per-joint
+    Kd = diag([8, 6, 3]);
+
+    dq_d = zeros(3,1);
+    err     = q_d - q;
+    err_dot = dq_d - dq;       % use true desired velocity
+    
+    % Control Law
+    tau = Kp*err + Kd*err_dot;
+
 end
 

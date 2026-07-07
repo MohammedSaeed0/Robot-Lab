@@ -2,7 +2,7 @@
 
 
 %% Task 1: Identification experiment
-RUN_IDENTIFICATION = 1;
+RUN_IDENTIFICATION = 0;
 if RUN_IDENTIFICATION == 1
     % Build information matrix
     Gamma_b = calc_Gamma(Q', dQ', ddQ', params);

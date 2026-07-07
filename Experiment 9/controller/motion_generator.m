@@ -39,6 +39,24 @@ function [q_d, dq_d, ddq_d, x_d, dx_d, ddx_d] = motion_generator(t, params)
             % Implement a simple trajectory that the impedance controller is 
             % supposed to follow (e.g. a sinusoidal motion)
             % <<YOUR CODE HERE>>
+            % A smooth motion
+            % around the initial end-effector position.  The y-component
+            % folds the arm slightly (minus sign) so the configuration stays
+            % well away from the stretched (singular) configuration q2 -> 0.
+            x0 = planar3R_fkin_R(params.q0, params);   % nominal EE position [2x1]
+
+            w  = 2*pi*0.25;                % motion frequency [rad/s]
+            Ax = 0.05;   Ay = 0.05;        % amplitudes [m]
+
+            x_d   = [ x0(1) + Ax*sin(w*t);
+                      x0(2) - Ay*(1 - cos(w*t));
+                      0 ];
+            dx_d  = [  Ax*w*cos(w*t);
+                      -Ay*w*sin(w*t);
+                       0 ];
+            ddx_d = [ -Ax*w^2*sin(w*t);
+                      -Ay*w^2*cos(w*t);
+                       0 ];
         case 2
             % Exercise IV
             % <<YOUR CODE HERE>>

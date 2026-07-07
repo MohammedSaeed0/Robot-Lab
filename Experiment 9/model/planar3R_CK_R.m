@@ -11,4 +11,5 @@ function CK = planar3R_CK_R(t,q,dq,params)
     % <<YOUR CODE HERE>>
     % Write the expression for the Coriolis matrix in task space
     CK = eye(2);
+    CK = (pinv(J)' * C - MK * dJ) * pinv(J);
 end 

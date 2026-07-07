@@ -1,6 +1,6 @@
 %Torque input for the robot
 function D_x = damping_design(K_x, MK)
-    damping_factor = 0.1;
+    damping_factor = 1;
     [Vc, Lambda]   = eig(K_x, MK);
     lambda         = real(diag(Lambda));
     V              = real(Vc);

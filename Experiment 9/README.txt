@@ -13,3 +13,8 @@ params.beta_b = beta_b;
 S = load("beta_b.mat");
 beta_b = S.beta_b;
 params.beta_b = beta_b;
+4. Change tau_ext from 1 to 2 in switch case to see the collision observer with different types of 
+
+% 3. Running Experiment 3
+1. Make EXERCISE variable = 3 in init_params_trilink.m 
+2. Make RUN_IDENTIFICATION = 0 in post_trilink_simulation.m (not necessary, just do not use IDENTIFICATION RESULTS)

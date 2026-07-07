@@ -5,4 +5,6 @@ function MK = planar3R_MK_R(q,params)
 
     % <<YOUR CODE HERE>>
     MK    = eye(2);
+    MK = pinv(J)' * M * pinv(J);
+    
 end 

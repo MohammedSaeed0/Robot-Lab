@@ -18,3 +18,9 @@ params.beta_b = beta_b;
 % 3. Running Experiment 3
 1. Make EXERCISE variable = 3 in init_params_trilink.m 
 2. Make RUN_IDENTIFICATION = 0 in post_trilink_simulation.m (not necessary, just do not use IDENTIFICATION RESULTS)
+3. tau_ext should be equal to 1 in case 3
+
+% 3. Running Experiment 4
+1. Make EXERCISE variable = 4 in init_params_trilink.m 
+2. Make RUN_IDENTIFICATION = 0 in post_trilink_simulation.m (not necessary, just do not use IDENTIFICATION RESULTS)
+3. tau_ext should be equal to 1 in case 4

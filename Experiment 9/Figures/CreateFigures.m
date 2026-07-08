@@ -88,8 +88,8 @@ xd_col_K_500_t3 = task3.xd_col_K_500;
 x_col_K_5000_t3 = task3.x_col_K_5000;
 xd_col_K_5000_t3= task3.xd_col_K_5000;
 
-comp_labels = {'$x$ [m]', '$z$ [m]'};        % axis labels
-comp_names  = {'X-position', 'Z-position'};  % plain names for titles
+comp_labels = {'$x$ [m]', '$y$ [m]'};        % axis labels
+comp_names  = {'X-position', 'Y-position'};  % plain names for titles
 
 % --- Figure 1: no-collision tracking, position + angle together ---
 fig1 = figure('Name','Task 3 - No Collision Tracking', ...
@@ -172,8 +172,8 @@ xd_no_col_t4 = task4.xd_no_col;
 x_col_t4     = task4.x_col;
 xd_col_t4    = task4.xd_col;
 
-comp_labels = {'$x$ [m]', '$z$ [m]', '$\phi$ [rad]'};
-comp_names  = {'X-position', 'Z-position', 'Orientation $\phi$'};
+comp_labels = {'$x$ [m]', '$y$ [m]', '$\phi$ [rad]'};
+comp_names  = {'X-position', 'Y-position', 'Orientation $\phi$'};
 
 % --- Figure 1: no-collision tracking (x, z, phi) ---
 fig1 = figure('Name','Task 4 - No Collision Tracking', ...

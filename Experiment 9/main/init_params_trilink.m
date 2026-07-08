@@ -38,7 +38,7 @@ params.sample_time = 1e-3; % length of one time step in the simulation
 params.total_time  = 5.0; % total simulation time
 
 %% Chosse the exercise ****************************************************
-EXERCISE = 2;
+EXERCISE = 3;
 
 %% Setting up exercises ***************************************************
 %
@@ -71,7 +71,7 @@ switch EXERCISE
     case 4
         params.controller   = 2;
         params.flag_obs     = false;
-        params.flag_tau_ext = 1;
+        params.flag_tau_ext = 0;
     otherwise
         params.controller   = 2;
         params.flag_obs     = false;

@@ -24,7 +24,7 @@
 % 
 % (C) Lehrstuhl für Robotik und Systemintelligenz, TUM
 function tau = ctrl_imp_R(t, q, dq, x_d, dx_d, ddx_d, params)
-    K_x  = diag([50;50]);
+    K_x  = diag([5000;5000]);
     x    = planar3R_fkin_R(q, params);
     J    = planar3R_Jac_R(q, params);
     MK   = planar3R_MK_R(q, params);

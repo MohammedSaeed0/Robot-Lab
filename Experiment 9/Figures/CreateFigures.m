@@ -88,7 +88,8 @@ xd_col_K_500_t3 = task3.xd_col_K_500;
 x_col_K_5000_t3 = task3.x_col_K_5000;
 xd_col_K_5000_t3= task3.xd_col_K_5000;
 
-comp_labels = {'$x$ [m]', '$z$ [m]'};   % adjust if your convention differs
+comp_labels = {'$x$ [m]', '$z$ [m]'};        % axis labels
+comp_names  = {'X-position', 'Z-position'};  % plain names for titles
 
 % --- Figure 1: no-collision tracking, position + angle together ---
 fig1 = figure('Name','Task 3 - No Collision Tracking', ...
@@ -100,7 +101,7 @@ for j = 1:2
     xlabel('Time [s]', 'Interpreter', 'latex');
     ylabel(comp_labels{j}, 'Interpreter', 'latex');
     legend({'Desired', 'Actual'}, 'Location', 'best', 'Interpreter', 'latex');
-    title(sprintf('Component %d', j), 'Interpreter', 'latex', 'FontSize', 10);
+    title(sprintf('End-Effector %s', comp_names{j}), 'Interpreter', 'latex', 'FontSize', 10);
     grid on;
 end
 subplot(3,1,3);
@@ -134,7 +135,7 @@ for k = 1:3
         if k == 1
             legend({'Desired', 'Actual'}, 'Location', 'best', 'Interpreter', 'latex');
         end
-        title(sprintf('$K_x=%d$, Component %d', Kval, j), ...
+        title(sprintf('$K_x=%d$, %s', Kval, comp_names{j}), ...
             'Interpreter', 'latex', 'FontSize', 9);
         grid on;
     end

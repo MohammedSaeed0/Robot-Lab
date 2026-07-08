@@ -15,7 +15,7 @@ S = load("beta_b.mat");
 beta_b = S.beta_b;
 params.beta_b = beta_b;
 4. params.flag_reg = true;
-5. Change tau_ext from 1 to 2 in switch case to see the collision observer with different types of 
+5. Change tau_ext from 1 to 2 in switch case to see the collision observer with different types of external torques
 
 % 3. Running Experiment 3
 1. Make EXERCISE variable = 3 in init_params_trilink.m 

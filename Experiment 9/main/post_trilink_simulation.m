@@ -6,6 +6,8 @@ RUN_IDENTIFICATION = 1;
 if RUN_IDENTIFICATION == 1
     % Build information matrix
     Gamma_b = calc_Gamma(Q', dQ', ddQ', params);
+    kappa = cond(Gamma_b);
+    fprintf('cond(Gamma_b) = %.4e\n', kappa);
 
     % Stack torques
     Tau_stacked = reshape(Tau', [], 1);

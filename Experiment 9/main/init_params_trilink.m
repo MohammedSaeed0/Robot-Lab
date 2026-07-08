@@ -38,7 +38,7 @@ params.sample_time = 1e-3; % length of one time step in the simulation
 params.total_time  = 5.0; % total simulation time
 
 %% Chosse the exercise ****************************************************
-EXERCISE = 3;
+EXERCISE = 4;
 
 %% Setting up exercises ***************************************************
 %

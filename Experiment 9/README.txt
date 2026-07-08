@@ -35,4 +35,4 @@ S = load("beta_b.mat");
 beta_b = S.beta_b;
 params.beta_b = beta_b;
 4. params.flag_reg = true;
-3. tau_ext should be equal to 1 in case 4
+3. tau_ext should be equal to 0 in case 4

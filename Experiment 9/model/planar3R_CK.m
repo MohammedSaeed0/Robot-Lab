@@ -8,4 +8,5 @@ function CK = planar3R_CK(t,q,dq,params)
 
     % <<YOUR CODE HERE>>
     CK = eye(3);
+    CK = (pinv(J)' * C - MK * dJ) * pinv(J);
 end 

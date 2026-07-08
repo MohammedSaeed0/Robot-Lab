@@ -60,6 +60,25 @@ function [q_d, dq_d, ddq_d, x_d, dx_d, ddx_d] = motion_generator(t, params)
         case 2
             % Exercise IV
             % <<YOUR CODE HERE>>
+            % controller (x, y and orientation phi).  Sinusoidal position
+            % plus a small orientation sweep of the end-effector.
+            x0 = planar3R_fkin(params.q0, params);     % nominal EE pose [x;y;phi]
+
+            w    = 2*pi*0.25;              % motion frequency [rad/s]
+            Ax   = 0.05;   Ay = 0.05;      % position amplitudes [m]
+            Aphi = 0.20;                   % orientation amplitude [rad]
+
+            % As in Exercise III the y-component folds the arm (minus sign)
+            % to keep the configuration away from the singular q2 -> 0.
+            x_d   = [ x0(1) + Ax*sin(w*t);
+                      x0(2) - Ay*(1 - cos(w*t));
+                      x0(3) + Aphi*sin(w*t) ];
+            dx_d  = [  Ax*w*cos(w*t);
+                      -Ay*w*sin(w*t);
+                       Aphi*w*cos(w*t) ];
+            ddx_d = [ -Ax*w^2*sin(w*t);
+                      -Ay*w^2*cos(w*t);
+                      -Aphi*w^2*sin(w*t) ];
         otherwise
     end
 end

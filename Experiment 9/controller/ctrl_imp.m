@@ -34,9 +34,10 @@ function tau = ctrl_imp(t, q, dq, x_d, dx_d, ddx_d, params)
     D_x  = damping_design(K_x, MK);
 
     % <<YOUR CODE HERE>>
-    dx       = [];
-    delta_x  = [];
-    delta_dx = [];
+    dx       = [J*dq];
+    delta_x  = [x_d - x];
+    delta_dx = [dx_d - dx];
     tau      = zeros(3,1);
+    tau = J' * (MK*ddx_d + CK*dx_d + D_x*delta_dx + K_x*delta_x) + taug;
 end
 

@@ -38,7 +38,7 @@ params.sample_time = 1e-3; % length of one time step in the simulation
 params.total_time  = 5.0; % total simulation time
 
 %% Chosse the exercise ****************************************************
-EXERCISE = 3;
+EXERCISE = 1;
 
 %% Setting up exercises ***************************************************
 %
@@ -71,7 +71,7 @@ switch EXERCISE
     case 4
         params.controller   = 2;
         params.flag_obs     = false;
-        params.flag_tau_ext = 0;
+        params.flag_tau_ext = 1;
     otherwise
         params.controller   = 2;
         params.flag_obs     = false;
@@ -79,14 +79,14 @@ switch EXERCISE
 end
 
 %% Change this part for exercises II, II, and IV
-% params.flag_reg = false; % - For exercise 1 where still did not do parameter identification
-params.flag_reg = true;
+params.flag_reg = false; % - For exercise 1 where still did not do parameter identification
+%params.flag_reg = true;
 
 % Uncomment the following line and fill it with the calculated base
 % parameters
-S = load("beta_b.mat");
-beta_b = S.beta_b;
-params.beta_b = beta_b; 
+% S = load("beta_b.mat");
+% beta_b = S.beta_b;
+% params.beta_b = beta_b; 
 
 
 %% Plot robot

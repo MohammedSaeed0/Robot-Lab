@@ -161,3 +161,50 @@ title('End-Effector Orientation (Uncontrolled DOF) During Collision', ...
     'Interpreter', 'latex', 'FontSize', 11);
 grid on;
 exportgraphics(fig3, 'task3_angle_collision_comparison.png', 'Resolution', 600);
+
+%% Task 4
+% Extract important quantities
+S = load("task4.mat");
+task4        = S.task4;
+time_t4      = task4.Time;
+x_no_col_t4  = task4.x_no_col;
+xd_no_col_t4 = task4.xd_no_col;
+x_col_t4     = task4.x_col;
+xd_col_t4    = task4.xd_col;
+
+comp_labels = {'$x$ [m]', '$z$ [m]', '$\phi$ [rad]'};
+comp_names  = {'X-position', 'Z-position', 'Orientation $\phi$'};
+
+% --- Figure 1: no-collision tracking (x, z, phi) ---
+fig1 = figure('Name','Task 4 - No Collision Tracking', ...
+    'Position', [100 100 700 800]);
+for j = 1:3
+    subplot(3,1,j);
+    plot(time_t4, xd_no_col_t4(:,j), 'b--', 'LineWidth', 1.2); hold on;
+    plot(time_t4, x_no_col_t4(:,j), 'r-', 'LineWidth', 1);
+    xlabel('Time [s]', 'Interpreter', 'latex');
+    ylabel(comp_labels{j}, 'Interpreter', 'latex');
+    legend({'Desired', 'Actual'}, 'Location', 'best', 'Interpreter', 'latex');
+    title(sprintf('End-Effector %s', comp_names{j}), 'Interpreter', 'latex', 'FontSize', 10);
+    grid on;
+end
+sgtitle('No Collision: Reference vs. Actual End-Effector Pose', ...
+    'Interpreter', 'latex', 'FontSize', 11);
+exportgraphics(fig1, 'task4_no_collision.png', 'Resolution', 600);
+
+% --- Figure 2: collision tracking (x, z, phi) ---
+fig2 = figure('Name','Task 4 - Collision Tracking', ...
+    'Position', [100 100 700 800]);
+for j = 1:3
+    subplot(3,1,j);
+    plot(time_t4, xd_col_t4(:,j), 'b--', 'LineWidth', 1.2); hold on;
+    plot(time_t4, x_col_t4(:,j), 'r-', 'LineWidth', 1);
+    xlabel('Time [s]', 'Interpreter', 'latex');
+    ylabel(comp_labels{j}, 'Interpreter', 'latex');
+    legend({'Desired', 'Actual'}, 'Location', 'best', 'Interpreter', 'latex');
+    title(sprintf('End-Effector %s', comp_names{j}), 'Interpreter', 'latex', 'FontSize', 10);
+    grid on;
+end
+sgtitle('With Collision: Reference vs. Actual End-Effector Pose', ...
+    'Interpreter', 'latex', 'FontSize', 11);
+exportgraphics(fig2, 'task4_collision.png', 'Resolution', 600);

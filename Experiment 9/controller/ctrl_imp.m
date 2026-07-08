@@ -26,6 +26,7 @@
 function tau = ctrl_imp(t, q, dq, x_d, dx_d, ddx_d, params)
     % Stiffness and damping factors
     K_x  = diag([150;100;50]);
+    K_x = diag([400;300;200]);
     x    = planar3R_fkin(q,params);
     J    = planar3R_Jac(q,params);
     MK   = planar3R_MK(q,params);

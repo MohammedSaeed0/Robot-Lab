@@ -74,3 +74,89 @@ end
 sgtitle('Case 2: Residual vs. True External Torque (Constant Force, removed at $t=2$s)', ...
     'Interpreter', 'latex', 'FontSize', 11);
 exportgraphics(fig2, 'task2_case2_residual.png', 'Resolution', 600);
+
+%% Task 3
+S = load("task3.mat");
+task3 = S.task3;
+time_t3         = task3.Time;
+x_no_col_t3     = task3.x_no_col;
+xd_no_col_t3    = task3.xd_no_col;
+x_col_K_50_t3   = task3.x_col_K_50;
+xd_col_K_50_t3  = task3.xd_col_K_50;
+x_col_K_500_t3  = task3.x_col_K_500;
+xd_col_K_500_t3 = task3.xd_col_K_500;
+x_col_K_5000_t3 = task3.x_col_K_5000;
+xd_col_K_5000_t3= task3.xd_col_K_5000;
+
+comp_labels = {'$x$ [m]', '$z$ [m]'};   % adjust if your convention differs
+
+% --- Figure 1: no-collision tracking, position + angle together ---
+fig1 = figure('Name','Task 3 - No Collision Tracking', ...
+    'Position', [100 100 700 800]);
+for j = 1:2
+    subplot(3,1,j);
+    plot(time_t3, xd_no_col_t3(:,j), 'b--', 'LineWidth', 1.2); hold on;
+    plot(time_t3, x_no_col_t3(:,j), 'r-', 'LineWidth', 1);
+    xlabel('Time [s]', 'Interpreter', 'latex');
+    ylabel(comp_labels{j}, 'Interpreter', 'latex');
+    legend({'Desired', 'Actual'}, 'Location', 'best', 'Interpreter', 'latex');
+    title(sprintf('Component %d', j), 'Interpreter', 'latex', 'FontSize', 10);
+    grid on;
+end
+subplot(3,1,3);
+plot(time_t3, x_no_col_t3(:,3), 'k-', 'LineWidth', 1.2);
+xlabel('Time [s]', 'Interpreter', 'latex');
+ylabel('$\phi$ [rad]', 'Interpreter', 'latex');
+title('End-Effector Orientation (Uncontrolled DOF)', ...
+    'Interpreter', 'latex', 'FontSize', 10);
+grid on;
+sgtitle('No Collision: Reference vs. Actual End-Effector Position and Angle', ...
+    'Interpreter', 'latex', 'FontSize', 11);
+exportgraphics(fig1, 'task3_no_collision.png', 'Resolution', 600);
+
+% --- Figure 2: collision response for K_x = 50, 500, 5000 (3x2 grid) ---
+K_data = {x_col_K_50_t3, xd_col_K_50_t3, 50; ...
+          x_col_K_500_t3, xd_col_K_500_t3, 500; ...
+          x_col_K_5000_t3, xd_col_K_5000_t3, 5000};
+
+fig2 = figure('Name','Task 3 - Collision Response vs Stiffness', ...
+    'Position', [100 100 900 800]);
+for k = 1:3
+    x_k  = K_data{k,1};
+    xd_k = K_data{k,2};
+    Kval = K_data{k,3};
+    for j = 1:2
+        subplot(3,2,(k-1)*2+j);
+        plot(time_t3, xd_k(:,j), 'b--', 'LineWidth', 1.2); hold on;
+        plot(time_t3, x_k(:,j), 'r-', 'LineWidth', 1);
+        xlabel('Time [s]', 'Interpreter', 'latex');
+        ylabel(comp_labels{j}, 'Interpreter', 'latex');
+        if k == 1
+            legend({'Desired', 'Actual'}, 'Location', 'best', 'Interpreter', 'latex');
+        end
+        title(sprintf('$K_x=%d$, Component %d', Kval, j), ...
+            'Interpreter', 'latex', 'FontSize', 9);
+        grid on;
+    end
+end
+sgtitle('Collision Response: Reference vs. Actual Position for Varying $K_x$', ...
+    'Interpreter', 'latex', 'FontSize', 11);
+exportgraphics(fig2, 'task3_collision_stiffness_comparison.png', 'Resolution', 600);
+
+% --- Figure 3: end-effector angle during collision, for varying K_x ---
+phi_col_K_50   = x_col_K_50_t3(:,3);
+phi_col_K_500  = x_col_K_500_t3(:,3);
+phi_col_K_5000 = x_col_K_5000_t3(:,3);
+
+fig3 = figure('Name','Task 3 - End-Effector Angle vs Stiffness (Collision)');
+plot(time_t3, phi_col_K_50,   'r-', 'LineWidth', 1.2); hold on;
+plot(time_t3, phi_col_K_500,  'g-', 'LineWidth', 1.2);
+plot(time_t3, phi_col_K_5000, 'b-', 'LineWidth', 1.2);
+xlabel('Time [s]', 'Interpreter', 'latex');
+ylabel('$\phi$ [rad]', 'Interpreter', 'latex');
+legend({'$K_x=50$', '$K_x=500$', '$K_x=5000$'}, ...
+    'Location', 'best', 'Interpreter', 'latex');
+title('End-Effector Orientation (Uncontrolled DOF) During Collision', ...
+    'Interpreter', 'latex', 'FontSize', 11);
+grid on;
+exportgraphics(fig3, 'task3_angle_collision_comparison.png', 'Resolution', 600);
